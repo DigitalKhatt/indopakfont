@@ -63,6 +63,12 @@ lookup miscellaneoussubst {
      sub yehshape.isol by alefmaksura.isol; 
    } miscellaneoussubst.l2;
 
+  lookup smallhighwaw_lig {
+    sub cgj smallhighwaw by smallhighwaw;
+  } smallhighwaw_lig;
+
+  sub cgj'lookup smallhighwaw_lig smallhighwaw';
+
   sub cgj'lookup miscellaneoussubst.l1 [hamzaabove maddahabove]' cgj';
 
   sub [smallalef] cgj'lookup miscellaneoussubst.l1 hamzaabove';  
@@ -71,7 +77,7 @@ lookup miscellaneoussubst {
 
   sub tatweel'lookup miscellaneoussubst.l1 [hamzaabove]' cgj';
 
-  sub tatweel'lookup miscellaneoussubst.l1 [smallalef hamzaabove smallhighyeh smallhighnoon hamzabelow];
+  sub tatweel'lookup miscellaneoussubst.l1 [smallalef hamzaabove smallhighyeh smallhighnoon hamzabelow]';
 
   # needed to prevent reordering (since 0x034F deleted otherwise space inserted) when applying justification (page 282 line 14)
   # Can be implemented in normalize (keeped here to adhere to the standard in case we want to generate an OpenType font)
@@ -79,7 +85,7 @@ lookup miscellaneoussubst {
   sub  cgj'lookup miscellaneoussubst.l1 [smallhighseen maddahabove]'; 
 
   sub yehshape.isol'lookup miscellaneoussubst.l2  cgj hamzaabove;
-    
+  sub yehshape.isol'lookup miscellaneoussubst.l2 hamzaabove;
 
 } miscellaneoussubst;
 
@@ -188,13 +194,8 @@ lookup basmala.kern {
     lookupflag IgnoreMarks;
 
     pos [meem.fina.basmala]'<-200 0 0 0> space' [alef.isol]'<0 0 -100 0>;
-#if isForCoreText
-    pos [reh.fina]'<-200 0 0 0> [hah.init.basmala];
-    pos [reh.fina]'<-200 0 0 0> [hah.init.basmala.ii];
-#else
     pos [hah.init.basmala]'<200 0 0 0>;
     pos [hah.init.basmala.ii]'<200 0 0 0>;
-#endif;
 
 } basmala.kern ;
 
@@ -255,7 +256,6 @@ lookup kaflamalef {
   } kaflamalef.l1;
 
   sub  [kaf.init kaf.medi]'lookup  kaflamalef.l1 [lam.medi.laf lam.fina alef.fina lam.medi lam.medi.beforeheh lam.medi.beforeyeh]'lookup kaflamalef.l1;
-  
 
 } kaflamalef;
 
@@ -273,7 +273,6 @@ lookup meemfina {
   sub [meem.fina meem.isol]'lookup meemfina.l1 space' /^behshape.init/' @downdotmarks';
   sub [meem.fina meem.isol]'lookup meemfina.l1 space' /^alef.isol/' hamzabelow';
   sub waw.fina' meem.isol'lookup meemfina.l1;
-    
 
 } meemfina;
 
@@ -460,11 +459,7 @@ lookup leftexpand {
     feature rclt;
     lookupflag UseMarkFilteringSet [smallhighwaw];
 
-    lookup smallhighwaw_lig {
-      sub  cgj smallhighwaw by smallhighwaw;
-    } smallhighwaw_lig;
-
-    sub @haslefttatweel'lookup forwawfea.l1 cgj'lookup smallhighwaw_lig smallhighwaw;
+    sub @haslefttatweel'lookup forwawfea.l1 smallhighwaw';
 
   } forsmallhighwawfea;
 
@@ -552,8 +547,6 @@ lookup leftexpand {
 
     sub @haslefttatweel'lookup forwawfea.sad [sad.medi sad.medi.beforereh sad.medi.beforeyeh sad.fina sad.fina.expa tah.medi tah.fina];
 
-    
-
   } forwawheh;
 
 } leftexpand;
@@ -561,7 +554,6 @@ lookup leftexpand {
 lookup marks.addwidth {
 
   feature rclt;	
-
 
   lookup marks.addwidth.1 {
     sub fatha add 1 0;		
@@ -590,13 +582,13 @@ lookup rehwawcursive {
 
   feature curs;
 
-  lookupflag IgnoreMarks;  
-
-  lookup rehwawcursive.l1 {
-    lookupflag IgnoreMarks;    
-    pos cursive [/[.]isol|[.]init/] <anchor function afterrehwaw> <anchor NULL>;
-    pos cursive /^reh|^waw/ <anchor function afterrehwaw> <anchor 0 0>;
-  } rehwawcursive.l1;
+  # These advances replace the horizontal part of the old cursive attachment.
+  lookup rehwawcursive.horizontal {
+    pos [behshape.init] <0 0 -23 0>;
+    pos [behshape.init.beforenoon] <0 0 -25 0>;
+    pos [lam.init.beforeyeh] <0 0 -18 0>;
+    pos [behshape.init.beforeseen behshape.init.besad behshape.init.beforehahyeh behshape.init.beforereh] <0 0 -1 0>;
+  } rehwawcursive.horizontal;
 
   lookup rehwawcursive.rec.l1 {    
     pos /^reh|^waw/ <100 0 100 0>;    
@@ -611,23 +603,17 @@ lookup rehwawcursive {
     pos /^hamza.isol/ <0 0 -100 0>;    
   } rehwawcursive.rec.l3;
 
-  lookup rehwawcursive.rec {
+    pos /^reh|^waw/'lookup rehwawcursive.horizontal (@marks{0,3})' /^behshape[.]init/'lookup rehwawcursive.horizontal [twodotsdown onedotdown hamzabelow]' ;
 
-    pos /^reh|^waw/'lookup rehwawcursive.l1 (@marks{0,3})' /^behshape[.]init/'lookup rehwawcursive.l1 [twodotsdown onedotdown hamzabelow]' ;
-
-    pos /^reh|^waw/'lookup rehwawcursive.l1 (@marks{0,3})' [/^behshape[.]init[.]beforeyeh/ /^lam[.]init[.]beforeyeh/ ] 'lookup rehwawcursive.l1 ;
+    pos /^reh|^waw/'lookup rehwawcursive.horizontal (@marks{0,3})' [/^behshape[.]init[.]beforeyeh/ /^lam[.]init[.]beforeyeh/ ] 'lookup rehwawcursive.horizontal ;
 
     pos /^reh|^waw/'lookup rehwawcursive.rec.l1 (@marks{0,3})' /^alef.isol/' [kasra]' ;
 
-    pos /^reh/'lookup rehwawcursive.rec.l2 [fatha]' [/^alef.isol/ kaf.init.beforelam ]';    
+    pos /^reh/'lookup rehwawcursive.rec.l2 [fatha]' [/^alef.isol/ kaf.init.beforelam ]';
 
-    pos /^reh|^waw/'lookup rehwawcursive.rec.l2 (@marks{0,3})' [heh.isol /^sad/ hamza.isol]'lookup rehwawcursive.rec.l3 ([onedotup twodotsup]?)' ([shadda]?)' [fatha damma fathatan dammatan] ' ;    
-      
+    pos /^reh|^waw/'lookup rehwawcursive.rec.l2 (@marks{0,3})' [heh.isol /^sad/ hamza.isol]'lookup rehwawcursive.rec.l3 ([onedotup twodotsup]?)' ([shadda]?)' [fatha damma fathatan dammatan] ' ;
+
     #pos /^reh|^waw/'<100 0 100 0> (@marks{0,3})' /[.]init/' ([twodotsdown onedotdown]|[shadda]? @lowmarks)' ;
-
-  } rehwawcursive.rec;
-
-  pos /^reh|^waw/'lookup rehwawcursive.rec  /[.]isol|[.]init/;
 
 } rehwawcursive;
 
@@ -675,7 +661,7 @@ lookup isolkern {
 
   pos /^endofaya/'lookup isolkern.o1 rubelhizb;
 
-  pos [/[.]isol/ /[.]fina/ smallwaw smallyeh rubelhizb]'lookup isolkern.o1  [/[.]init/ /[.]isol/ smallwaw smallyeh placeofsajdah];	
+  pos [/[.]isol/ /[.]fina/ smallwaw smallyeh rubelhizb]'lookup isolkern.o1  [/[.]init/ /[.]isol/ smallwaw smallyeh placeofsajdah meemiqlab.withwaqfbase];	
 
   pos sixindic' disputedeoa'<200 200 0 0>;
 
@@ -731,7 +717,6 @@ lookup variouskern {
   pos [reh.fina]' [fatha]' [kaf.init]' <0 0 -100 0>; #added by zeeshan 
   pos [alef.fina]'lookup alefkern.l2 [kasratan]' [smalllowmeem]';
 
-
   pos [disputedeoa waqfbase.isol]'lookup variouskern.l4 [sakta waqfa]';  
   pos [disputedeoa waqfbase.isol]'lookup variouskern.l4 @waqfmarks' [sakta waqfa]'; 
   pos [disputedeoa waqfbase.isol]'lookup variouskern.l4 @waqfmarks' @waqfmarks' [sakta waqfa]'; 
@@ -756,7 +741,6 @@ lookup variouskern {
   
   pos [alef.fina.laf]'<80 0 80 0> [maddahabove]' space' [alef.isol];
   pos [alef.fina alef.isol]'<50 0 50 0> [maddahabove smallhighroundedzero fathatan]' space' [alef.isol] [fatha];
-  
 
 } variouskern;
 
@@ -868,40 +852,73 @@ lookup othercalt {
 
   sub [alef.isol alef.fina]'lookup gsubmark.l3 [hamzaabove]' [fatha]' [kaf.init.beforemeem]';
 
-  
-
 } othercalt;
 
 lookup adjustmkmk {
 
-  feature mkmk;  
+  feature mkmk;
 
-  pos [onedotdown]' [kasra]'<0 -120 0 0> [ain.fina]'  ;
-  pos [behshape.init.beforeyeh]' [onedotup]' [shadda]'<0 80 0 0 > [kasra]' [yehshape.fina.ii]' [sukun]' [maddahabove]' ;
-  pos [behshape.init.beforehah]' [twodotsup]' [fatha]'<0 80 0 0 > [hah.medi.afterbeh]' [smallalef]' [maddawaajib]';
-  pos [kaf.init.beforelam]' [shadda]' [fatha]'<0 80 0 0 > [alef.fina.afterkaf]' [maddawaajib]' ;
-  pos [behshape.init]' [hamzabelow]'<0 60 0 0 > [kasra]'<0 -50 0 0 > [ain.fina]';
-  pos [lam.init.allah]' [shadda]'<50 0 0 0 > [kasra]' [lam.medi.allah]' [shadda]';
-  pos [lam.init.beforeyeh]' [shadda]'<50 0 0 0 > [kasra]' [yehshape.fina.ii]' [sukun]' [maddahabove]' ;
-  pos [dal.isol]' [onedotup]' [fatha]'<50 0 0 0> [alef.isol]' [maddahabove]' ;
-  pos [behshape.init.beforeyeh]' [twodotsup]'<0 50 0 0> [kasra]' [yehshape.fina.ii]' [fatha]'<0 -70 0 0> ;
-  pos [reh.fina.afterbehshape]' ([onedotup]?)' [kasra]'<0 -100 0 0> [ain.isol]';
-  pos [alef.isol]' [fatha]'<0 -50 0 0> [lam.init]' [fatha]';
-  pos [hamza.isol]' [fatha]'<20 -20 0 0> [behshape.init]' [twodotsup]';
+  # Keep calibrated lookup names; share compatible constant adjustments.
+  lookup adjustmkmk.kasraAfterDot { pos [kasra] <0 -120 0 0>; } adjustmkmk.kasraAfterDot;
+  lookup adjustmkmk.shaddaBeforeYeh { pos [shadda] <0 80 0 0 >; } adjustmkmk.shaddaBeforeYeh;
+  lookup adjustmkmk_shared5 {
+    pos [fatha] <0 80 0 0>;
+    pos [smallalef] <-100 -300 0 0>;
+  } adjustmkmk_shared5;
+  
+  lookup adjustmkmk.hamzaBeforeAin { pos [hamzabelow] <0 60 0 0 >; } adjustmkmk.hamzaBeforeAin;
+  lookup adjustmkmk.kasraAfterHamza { pos [kasra] <0 -50 0 0 >; } adjustmkmk.kasraAfterHamza;
+  lookup adjustmkmk_shared1 {
+    pos [fatha shadda] <50 0 0 0>;
+    pos [twodotsup] <0 50 0 0>;
+    pos [onedotdown] <-30 0 0 0>;
+    pos [kasra kasratan subalef] <-100 0 0 0>;
+    pos [smallalef] <-100 -100 0 0>;
+    pos [twodotsdown] <0 -200 0 0>;
+  } adjustmkmk_shared1;
+
+  lookup adjustmkmk_shared2 {
+    pos [fatha] <0 -70 0 0>;
+    pos [kasra] <0 -100 0 0>;
+    pos [kasratan] <40 -20 0 0>;
+    pos [smallalef] <-150 -350 0 0>;
+  } adjustmkmk_shared2;
+  
+  lookup adjustmkmk_shared3 {
+    pos [fatha] <0 -50 0 0>;
+    pos [kasra] <-30 0 0 0>;
+    pos [smallalef] <-150 -250 0 0>;
+  } adjustmkmk_shared3;
+  lookup adjustmkmk_shared4 {
+    pos [fatha] <20 -20 0 0>;
+    pos [smallalef] <-150 -300 0 0>;
+    pos [kasra] <0 -50 0 0>;
+  } adjustmkmk_shared4;
+
+  lookup adjustmkmk_shared6 {
+    pos [smallalef] <-100 -200 0 0>;
+  } adjustmkmk_shared6;
+
+  pos [onedotdown]' [kasra]'lookup adjustmkmk.kasraAfterDot [ain.fina]'  ;
+  pos [behshape.init.beforehah]' [twodotsup]' [fatha]'lookup adjustmkmk_shared5 [hah.medi.afterbeh]' [smallalef]' [maddawaajib]';
+  pos [kaf.init.beforelam]' [shadda]' [fatha]'lookup adjustmkmk_shared5 [alef.fina.afterkaf]' [maddawaajib]' ;
+  pos [behshape.init]' [hamzabelow]' [kasra]'lookup adjustmkmk.kasraAfterHamza [ain.fina]';
+  pos [dal.isol]' [onedotup]' [fatha]'lookup adjustmkmk_shared1 [alef.isol]' [maddahabove]' ;
+  pos [behshape.init.beforeyeh]' [twodotsup]' [kasra]' [yehshape.fina.ii]' [fatha]'lookup adjustmkmk_shared2 ;
+  pos [reh.fina.afterbehshape]' ([onedotup]?)' [kasra]'lookup adjustmkmk_shared2 [ain.isol]';
+  pos [alef.isol]' [fatha]'lookup adjustmkmk_shared3 [lam.init]' [fatha]';
+  pos [hamza.isol]' [fatha]'lookup adjustmkmk_shared4 [behshape.init]' [twodotsup]';
   # Used when decreasing space to 100  
-  pos [kasratan]'<40 -20 0 0> [smalllowmeem]' space' [/^behshape.init/]' [onedotdown]'<-30 0 0 0> [kasra]'<-30 0 0 0>;
-  pos [kasra]' [yehshape.fina.ii]' [shadda]' [kasra subalef kasratan]' <-100 0 0 0>; #added by zeeshan
-    pos [lam.medi]' [smallalef]' <-100 -100 0 0> [maddawaajib]' [waw.fina]' [hamzaabove]' [damma dammatan]'; #added by zeeshan
-  pos [lam.init]' [smallalef]' <-150 -350 0 0> [maddawaajib]'; #added by zeeshan
-  pos [lam.medi]' [smallalef]' <-150 -250 0 0> [maddawaajib]'; #added by zeeshan
+  pos [kasratan]'lookup adjustmkmk_shared2 [smalllowmeem]' space' [/^behshape.init/]' [onedotdown]' [kasra]'lookup adjustmkmk_shared3;
+  pos [kasra]' [yehshape.fina.ii]' [shadda]' [kasra subalef kasratan]'lookup adjustmkmk_shared1; #added by zeeshan
+    pos [lam.medi]' [smallalef]'lookup adjustmkmk_shared1 [maddawaajib]' [waw.fina]' [hamzaabove]' [damma dammatan]'; #added by zeeshan
+  pos [lam.init]' [smallalef]'lookup adjustmkmk_shared2 [maddawaajib]'; #added by zeeshan
+  pos [lam.medi]' [smallalef]'lookup adjustmkmk_shared3 [maddawaajib]'; #added by zeeshan
 
-  pos [lam.init]' [smallalef]' <-100 -200 0 0>; #added by zeeshan
-  pos [lam.init.beforeyeh]' [smallalef]' <-150 -300 0 0>; #added by zeeshan
-  pos [lam.medi.beforeyeh]' [smallalef]' <-100 -300 0 0>; #added by zeeshan
-  pos [lam.medi]' [smallalef]' <-100 -200 0 0>; #added by zeeshan
-  pos [waw.isol]' [fatha]' [behshape.init]' [twodotsdown]' <0 -200 0 0> [/^damma/ /^fatha/]' [heh.medi]'; #added by zeeshan
-    pos [waw.isol]' [shadda]' [fatha]' [behshape.init]' [twodotsdown]' <0 -200 0 0> [/^damma/ /^fatha/]' [heh.medi]'; #added by zeeshan
-  pos [waw.isol]' [kasra]' [behshape.init]' [twodotsdown]' <0 -200 0 0> [sukun]' [lam.medi.beforeheh]'; #added by zeeshan
+  pos [lam.init]' [smallalef]'lookup adjustmkmk_shared6; #added by zeeshan
+  pos [lam.init.beforeyeh]' [smallalef]'lookup adjustmkmk_shared4; #added by zeeshan
+  pos [lam.medi.beforeyeh]' [smallalef]'lookup adjustmkmk_shared5; #added by zeeshan
+  pos [lam.medi]' [smallalef]'lookup adjustmkmk_shared6; #added by zeeshan
 
   lookup adjustmkmk.l1 {					
     pos base  [/yehshape/ /alefmaksura/] 
@@ -918,7 +935,7 @@ lookup adjustmkmk {
   pos  [kasra] [/yehshape/ /alefmaksura/]' [hamzaabove]'lookup adjustmkmk.l1 [kasratan]'lookup adjustmkmk.l1;
   pos  [kasra] [/yehshape/ /alefmaksura/]' [hamzaabove]'lookup adjustmkmk.l2 [kasra]'lookup adjustmkmk.l2;
 
-  pos [reh.isol]' [kasra]' [behshape.init]' [hamzabelow]' [kasra]'<0 -50 0 0 >;
+  pos [reh.isol]' [kasra]' [behshape.init]' [hamzabelow]' [kasra]'lookup adjustmkmk_shared4;
 
   lookup adjustmkmk.l3 {					
     pos mark  [onedotdown] <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan;  
@@ -932,7 +949,13 @@ lookup substwaqf {
 
   feature rclt;
 
-  lookupflag UseMarkFilteringSet [@waqfmarks];	
+  # Keep sukun visible for the iqlab rule; also allow an intervening
+  # sukun before other waqf marks.
+  lookupflag UseMarkFilteringSet [@waqfmarks sukun];
+
+  lookup substwaqf.iqlab {
+    sub meemiqlab by meemiqlab.withwaqfbase;
+  } substwaqf.iqlab;
 
   lookup substwaqf.l1 {
     #sub takhallus				              by waqfbase.isol takhallus;
@@ -954,7 +977,8 @@ lookup substwaqf {
     
   } substwaqf.l1;	
 
-  sub /[.]isol|[.]fina|smallwaw|smallyeh/ @waqfmarks'lookup substwaqf.l1;
+  sub /[.]isol|[.]fina|smallwaw|smallyeh/ (sukun?) meemiqlab'lookup substwaqf.iqlab sukun;
+  sub /[.]isol|[.]fina|smallwaw|smallyeh/ (sukun?) @waqfmarks'lookup substwaqf.l1;
 
 } substwaqf;
 
@@ -989,7 +1013,7 @@ lookup waqfmkmk {
   } waqfmkmk.l5;
 
   lookup waqfmkmk.l6.1 {		
-    pos [waqfbase.isol] <50 0 -50 0>;			
+    pos [waqfbase.isol meemiqlab.withwaqfbase] <50 0 -50 0>;			
     pos [disputedeoa] <200 0 100 0>;
     pos @waqfmarksaya < 0 0 0 0>;
   } waqfmkmk.l6.1;
@@ -1002,18 +1026,15 @@ lookup waqfmkmk {
     pos @waqfmarksaya < 0 0 0 0>;
   } waqfmkmk.l6.3;
 
-  pos [waqfbase.isol]'lookup waqfmkmk.l6.1 meemiqlab';
+  pos [disputedeoa] [waqf.lam]' [meemiqlab]'lookup waqfmkmk.l5;
 
-  pos [disputedeoa]'lookup waqfmkmk.l6.1 [waqf.lam]' [meemiqlab]'lookup waqfmkmk.l5;
+  pos [waqfbase.isol disputedeoa] @waqfmarksfina' @waqfmarksfina'lookup waqfmkmk.l4 @waqfmarksfina'lookup waqfmkmk.l4 @waqfmarksfina'lookup waqfmkmk.l4;
+  pos [waqfbase.isol disputedeoa] @waqfmarksfina' @waqfmarksfina'lookup waqfmkmk.l4 @waqfmarksfina'lookup waqfmkmk.l4;
+  pos [waqfbase.isol disputedeoa] @waqfmarksfina' @waqfmarksfina'lookup waqfmkmk.l4;
 
-  pos [waqfbase.isol disputedeoa]'lookup waqfmkmk.l3.3 @waqfmarksfina' @waqfmarksfina'lookup waqfmkmk.l4 @waqfmarksfina'lookup waqfmkmk.l4 @waqfmarksfina'lookup waqfmkmk.l4;
-  pos [waqfbase.isol disputedeoa]'lookup waqfmkmk.l3.2 @waqfmarksfina' @waqfmarksfina'lookup waqfmkmk.l4 @waqfmarksfina'lookup waqfmkmk.l4;
-  pos [waqfbase.isol disputedeoa]'lookup waqfmkmk.l3.1 @waqfmarksfina' @waqfmarksfina'lookup waqfmkmk.l4;
-  
-
-  pos /aya/'lookup waqfmkmk.l3.3 @waqfmarksaya' @waqfmarksaya'lookup waqfmkmk.l4 @waqfmarksaya'lookup waqfmkmk.l4 @waqfmarksaya'lookup waqfmkmk.l4;
-  pos /aya/'lookup waqfmkmk.l3.2 @waqfmarksaya'lookup waqfmkmk.l6.1 @waqfmarksaya'lookup waqfmkmk.l6.2 @waqfmarksaya'lookup waqfmkmk.l6.3;
-  pos /aya/'lookup waqfmkmk.l3.1 @waqfmarksaya' @waqfmarksaya'lookup waqfmkmk.l4;
+  pos /aya/ @waqfmarksaya' @waqfmarksaya'lookup waqfmkmk.l4 @waqfmarksaya'lookup waqfmkmk.l4 @waqfmarksaya'lookup waqfmkmk.l4;
+  pos /aya/ @waqfmarksaya'lookup waqfmkmk.l6.1 @waqfmarksaya'lookup waqfmkmk.l6.2 @waqfmarksaya'lookup waqfmkmk.l6.3;
+  pos /aya/ @waqfmarksaya' @waqfmarksaya'lookup waqfmkmk.l4;
 
 } waqfmkmk;
 
@@ -1031,7 +1052,7 @@ lookup caltmkmk {
       markClass [kasra kasratan kasratanidgham] <anchor function defaullowmarkanchor> @markclass3 ;
   } hamzaabovebelow.l2;
 
-  pos [/^behshape.medi/ /^behshape.init/  /yehshape|alefmaksura/ /waw/] hamzabelow'lookup hamzaabovebelow.l1 [kasra kasratan kasratanidgham]'lookup hamzaabovebelow.l2;
+  pos [/^behshape.medi/ /^behshape.init/  /yehshape|alefmaksura/ /waw/] hamzabelow' [kasra kasratan kasratanidgham]'lookup hamzaabovebelow.l2;
 
   lookup caltmkmk.l1 {					
     pos base  [/^hah[.]fina|^hah[.]isol/] 
@@ -1041,7 +1062,7 @@ lookup caltmkmk {
       <anchor function defaultbaseanchorforlow> markClass kasratanidgham <anchor function defaullowmarkanchor> @kasratanidgham;
   } caltmkmk.l1;
 
-  pos [/^hah[.]fina|^hah[.]isol/]' [onedotdown]'lookup caltmkmk.l1 (shadda?)' [kasra kasratan kasratanidgham kasratan.ii]'lookup caltmkmk.l1;    
+  pos [/^hah[.]fina|^hah[.]isol/]' [onedotdown]' (shadda?)' [kasra kasratan kasratanidgham kasratan.ii]'lookup caltmkmk.l1;
 
   lookup caltmkmk.l2 {					
     pos base  [dal.isol] <anchor 0 0> markClass fatha <anchor 0 0> @fatha ;
@@ -1055,7 +1076,6 @@ lookup caltmkmk {
   } caltmkmk.l3;
 
   pos [lam.init]' [shadda]' [smallalef]'lookup caltmkmk.l3;
-  
 
 } caltmkmk;
 
@@ -1131,33 +1151,19 @@ lookup lowmarkafterwawandreh {
   pos /^waw/
     ([kasra]?)
     /(behshape|hah)[.](init|isol)/'
-    [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l1
+    [onedotdown twodotsdown]'
     ([kasra kasratan kasratanidgham kasratan.ii])'lookup lowmarkafterwawandreh.lowmarks.l1;
 
-
-  pos /^waw/
-    ([kasra]?)
-    /(behshape|hah)[.](init|isol)/'
-    [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l1.1;
-  
-
   pos /^reh/
     ([kasra]?)
     /(behshape|hah)[.](init|isol)/'
-    [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l2
+    [onedotdown twodotsdown]'
     ([kasra kasratan kasratanidgham kasratan.ii])'lookup lowmarkafterwawandreh.lowmarks.l3;
-
-  pos /^reh/
-    ([kasra]?)
-    /(behshape|hah)[.](init|isol)/'
-    [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l2.2;
-  
 
   pos /^waw/
     ([kasra]?)
     /[.](init|isol)/'
     [kasra kasratan kasratanidgham kasratan.ii]'lookup lowmarkafterwawandreh.lowmarks.l2;
-
 
   pos /^reh.isol$|^reh.isol[.]added"|^reh.fina$|^reh.fina[.]added/
     ([kasra]?)
@@ -1186,11 +1192,7 @@ lookup lowmarkafterwawandreh {
     <anchor function defaultbaseanchorforlow> markClass [hamzabelow] <anchor function defaullowmarkanchor> @hamzabelow;
   } lowmarkafterwawandreh.hamzabelow.2;
 
-  pos /waw[.]isol|reh[.]isol/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.1;
-
   pos /waw[.]fina|reh[.]fina/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.2 kasra'lookup lowmarkafterwawandreh.hamzabelow.2;
-
-  pos /waw|reh/ [/alef.isol/ ]' /^behshape.init/'<0 0 100 0> [twodotsdown hamzabelow]';
 
   pos /waw|reh/ [/alef.isol/ ]' /^behshape.init/' onedotdown' [kasra]'<0 -70 0 0 >;
 
@@ -1272,82 +1274,375 @@ feature rclt {
   lookup substwaqf;
 } rclt;
 
-#if isForCoreText
-lookup adjustverticalpos {
+# Reh/waw entry baselines must be set before the RTL chain and its marks.
+# Values preserve the false-profile HarfBuzz baseline by joining-shape context.
+# Resolve expanded terminal baselines from their actual anchors in every format.
+lookup rehwawterminalexpansion.pair {
+  lookupflag IgnoreMarks;
+  pos [ain.medi] <0 0 0 0>
+    [behshape.fina.expa feh.fina.expa noon.fina.expa] <function rehwawterminalexpansion>;
+  pos [behshape.init] <0 0 0 0>
+    [behshape.fina.expa feh.fina.expa kaf.fina.expa qaf.fina.expa reh.fina] <function rehwawterminalexpansion>;
+  pos [behshape.init.beforenoon behshape.medi.beforenoon] <0 0 0 0>
+    [noon.fina.expa.afterbeh] <function rehwawterminalexpansion>;
+  pos [behshape.init.beforereh kaf.medi] <0 0 0 0>
+    [reh.fina] <function rehwawterminalexpansion>;
+  pos [behshape.init.beforeseen] <0 0 0 0>
+    [seen.fina.expa] <function rehwawterminalexpansion>;
+  pos [behshape.init.beforeyeh fehshape.medi.beforeyeh hah.medi.beforeyeh heh.medi.beforeyeh lam.init.beforeyeh] <0 0 0 0>
+    [yehshape.fina.ii.expa] <function rehwawterminalexpansion>;
+  pos [behshape.init.besad] <0 0 0 0>
+    [sad.fina.expa] <function rehwawterminalexpansion>;
+  pos [behshape.medi behshape.medi.expa] <0 0 0 0>
+    [behshape.fina.expa kaf.fina.expa qaf.fina.expa] <function rehwawterminalexpansion>;
+  pos [behshape.medi.beforeseen] <0 0 0 0>
+    [behshape.fina.expa seen.fina.expa] <function rehwawterminalexpansion>;
+  pos [behshape.medi.beforeyeh seen.medi.beforeyeh] <0 0 0 0>
+    [yehshape.fina.afterbeh.expa] <function rehwawterminalexpansion>;
+  pos [fehshape.medi] <0 0 0 0>
+    [noon.fina.expa reh.fina] <function rehwawterminalexpansion>;
+  pos [hah.medi] <0 0 0 0>
+    [qaf.fina.expa reh.fina] <function rehwawterminalexpansion>;
+  pos [hah.medi.afterbeh] <0 0 0 0>
+    [behshape.fina.expa qaf.fina.expa reh.fina seen.fina.expa] <function rehwawterminalexpansion>;
+  pos [heh.medi] <0 0 0 0>
+    [behshape.fina.expa noon.fina.expa reh.fina] <function rehwawterminalexpansion>;
+  pos [lam.medi] <0 0 0 0>
+    [behshape.fina.expa feh.fina.expa qaf.fina.expa] <function rehwawterminalexpansion>;
+  pos [lam.medi.beforeheh] <0 0 0 0>
+    [kaf.fina.afterlam.expa] <function rehwawterminalexpansion>;
+  pos [lam.medi.laf lam.medi.laf.afterkaf] <0 0 0 0>
+    [alef.fina.laf] <function rehwawterminalexpansion>;
+  pos [meem.medi] <0 0 0 0>
+    [behshape.fina.expa kaf.fina.expa noon.fina.expa] <function rehwawterminalexpansion>;
+  pos [sad.medi] <0 0 0 0>
+    [noon.fina.expa] <function rehwawterminalexpansion>;
+  pos [seen.medi] <0 0 0 0>
+    [feh.fina.expa kaf.fina.expa reh.fina] <function rehwawterminalexpansion>;
+  pos [tah.medi] <0 0 0 0>
+    [feh.fina.expa noon.fina.expa] <function rehwawterminalexpansion>;
+} rehwawterminalexpansion.pair;
+
+# Share compatible final-base adjustments across joining contexts.
+# The enclosing contexts below retain the same complete joining sequences.
+lookup rehwawbaseline.shared1 {
+  lookupflag IgnoreMarks;
+  pos [qaf.fina qaf.fina.expa] <0 -87 0 0>;
+  pos [alef.fina.afterkaf alef.fina.laf] <0 -57 0 0>;
+  pos [reh.fina] <0 -53 0 0>;
+  pos [alef.fina behshape.fina lam.fina meem.fina.afterkaf dal.fina dal.fina.afterlam waw.fina yehshape.fina.afterbeh behshape.fina.expa yehshape.fina.afterbeh.expa] <0 -41 0 0>;
+  pos [yehshape.fina.ii yehshape.fina.ii.expa] <0 -10 0 0>;
+  pos [noon.fina noon.fina.expa] <0 -9 0 0>;
+  pos [noon.fina.afterbeh noon.fina.expa.afterbeh] <0 -8 0 0>;
+  pos [meem.fina] <0 17 0 0>;
+} rehwawbaseline.shared1;
+
+lookup rehwawbaseline.shared4 {
+  lookupflag IgnoreMarks;
+  pos [waw.fina] <0 -52 0 0>;
+  pos [reh.fina reh.fina.afterseen] <0 43 0 0>;
+  pos [alef.fina alef.fina.laf behshape.fina lam.fina meem.fina meem.fina.afterkaf feh.fina hah.fina dal.fina reh.fina.afterbehshape heh.fina ain.fina yehshape.fina.ii yehshape.fina.afterbeh kaf.fina kaf.fina.afterlam kaf.fina.expa kaf.fina.afterlam.expa behshape.fina.expa yehshape.fina.ii.expa yehshape.fina.afterbeh.expa feh.fina.expa] <0 55 0 0>;
+} rehwawbaseline.shared4;
+lookup rehwawbaseline.shared5 {
+  lookupflag IgnoreMarks;
+  pos [waw.fina] <0 -49 0 0>;
+  pos [alef.fina behshape.fina meem.fina dal.fina yehshape.fina.ii yehshape.fina.afterbeh kaf.fina.afterlam kaf.fina.afterlam.expa behshape.fina.expa yehshape.fina.ii.expa yehshape.fina.afterbeh.expa] <0 36 0 0>;
+} rehwawbaseline.shared5;
+
+lookup rehwawbaseline.shared3 {
+  lookupflag IgnoreMarks;
+  pos [alef.fina lam.fina] <0 -30 0 0>;
+  pos [reh.fina tah.fina] <0 32 0 0>;
+  pos [behshape.fina meem.fina.afterkaf feh.fina waw.fina behshape.fina.expa feh.fina.expa] <0 44 0 0>;
+} rehwawbaseline.shared3;
+lookup rehwawbaseline.shared2 {
+  lookupflag IgnoreMarks;
+  pos [alef.fina dal.fina] <0 -19 0 0>;
+  pos [reh.fina reh.fina.afterseen] <0 -12 0 0>;
+  pos [noon.fina noon.fina.expa] <0 10 0 0>;
+  pos [lam.fina meem.fina waw.fina ain.fina] <0 25 0 0>;
+  pos [noon.fina.afterbeh noon.fina.expa.afterbeh] <0 47 0 0>;
+} rehwawbaseline.shared2;
+
+lookup rehwawbaseline.minus11 {
+  lookupflag IgnoreMarks;
+  pos [waw.fina] <0 -11 0 0>;
+} rehwawbaseline.minus11;
+
+lookup rehwawbaseline.y14 {
+  lookupflag IgnoreMarks;
+  pos [waw.fina] <0 14 0 0>;
+} rehwawbaseline.y14;
+
+lookup rehwawbaseline.y33 {
+  lookupflag IgnoreMarks;
+  pos [waw.fina] <0 33 0 0>;
+} rehwawbaseline.y33;
+
+lookup rehwawverticalbaseline {
+  feature curs;
+  lookupflag UseMarkFilteringSet [onedotdown twodotsdown hamzabelow];
+  @rehwawlowdots = [onedotdown twodotsdown hamzabelow];
+  @rehwawbehmedial = [behshape.medi behshape.medi.expa];
+  @rehwawbehdots = [onedotdown twodotsdown];
+  @rehwawbehfinal = [behshape.fina behshape.fina.expa];
+  @rehwawnoonafterbeh = [noon.fina.afterbeh noon.fina.expa.afterbeh];
+  @rehwawyehfinal = [yehshape.fina.ii yehshape.fina.ii.expa];
+
+  # Quote the complete component so nested pairs stay inside the input span.
+  # The pair child only matches its last base pair; the baseline child covers
+  # final bases only, so all earlier initial/medial glyphs remain untouched.
+  pos /^reh|^waw/ [behshape.init] [twodotsdown] @rehwawbehmedial [hah.medi] [onedotdown] [behshape.medi.beforeseen] [behshape.medi.expa] [onedotdown] [heh.medi] [alef.fina]'<0 80 0 0>;
+  pos /^reh|^waw/
+    ([behshape.init.beforeseen] [twodotsdown] [seen.medi] @rehwawbehmedial ([ain.medi] [hah.medi.ii]
+     [onedotdown] [lam.medi] [waw.fina] | [hah.medi] @rehwawbehmedial [twodotsdown] [waw.fina] |
+     [onedotdown] [hah.medi] [waw.fina]))'lookup rehwawbaseline.y33;
+  pos /^reh|^waw/
+    ([behshape.init.beforeseen] [twodotsdown] [seen.medi] @rehwawbehmedial ([hah.medi] [onedotdown]
+     @rehwawbehmedial [twodotsdown] @rehwawbehfinal | [hah.medi.ii] [lam.medi] [feh.fina
+     feh.fina.expa]))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared3;
+  pos /^reh|^waw/
+    (([behshape.init.beforeseen] [twodotsdown] [seen.medi] @rehwawbehmedial [hah.medi.ii] [lam.medi]
+     [fehshape.medi] [kaf.medi.beforemeem] [meem.fina.afterkaf] | [behshape.init] ([twodotsdown]
+     (@rehwawbehmedial ([ain.medi] [lam.medi] [meem.medi] [waw.fina] | [meem.medi] @rehwawbehmedial
+     [ain.medi] [waw.fina] | [fehshape.medi] [fehshape.medi] [waw.fina] | [onedotdown] [ain.medi]
+     [waw.fina] | [lam.medi] [waw.fina]) | [fehshape.medi] (@rehwawbehmedial [twodotsdown]
+     [meem.medi] [waw.fina] | [behshape.medi.besad] [onedotdown] [sad.medi] [waw.fina] | [ain.medi
+     behshape.medi behshape.medi.expa] [lam.medi] [waw.fina]) | [lam.medi] ([ain.medi]
+     @rehwawbehmedial [onedotdown] [waw.fina] | [behshape.medi.beforeseen] [onedotdown] [seen.medi]
+     [waw.fina]) | [ain.medi] ([lam.medi] [meem.medi] [waw.fina] | [meem.medi] [lam.medi]
+     [waw.fina]) | [kaf.medi] (@rehwawbehmedial [meem.medi] [waw.fina] | [meem.medi] [waw.fina]) |
+     [meem.medi] (@rehwawbehmedial [ain.medi] [waw.fina] | [seen.medi] [waw.fina]) | [ain.medi
+     kaf.medi lam.medi] [fehshape.medi] [waw.fina] | [behshape.medi behshape.medi.expa fehshape.medi
+     kaf.medi] [waw.fina]) | [onedotdown] ([behshape.medi.beforeseen] (@rehwawbehmedial
+     [twodotsdown] [waw.fina] | [twodotsdown] @rehwawbehmedial [waw.fina]) | @rehwawbehmedial
+     [twodotsdown] [waw.fina]) | @rehwawbehdots ([ain.medi lam.medi] [waw.fina] | [waw.fina]))))'lookup rehwawbaseline.shared3;
+  pos /^reh|^waw/
+    ([behshape.init] ([onedotdown] ([behshape.medi.beforeseen] [twodotsdown] [behshape.medi.expa]
+     [heh.medi] ([meem.medi] [alef.fina] | [meem.fina]) | [ain.medi] [heh.medi] [dal.fina] |
+     [heh.medi] [alef.fina]) | [twodotsdown] ([meem.medi] [behshape.medi.beforeseen]
+     [behshape.medi.expa] [twodotsdown] [heh.medi] [meem.fina] | [ain.medi] [lam.medi] [meem.medi]
+     [heh.medi] [meem.fina] | [lam.medi] [ain.medi] [behshape.medi.expa] [heh.medi] [meem.fina] |
+     @rehwawbehmedial [kaf.medi] [heh.medi] [meem.fina] | [behshape.medi.beforeseen]
+     [behshape.medi.expa] [heh.medi] [alef.fina] | [behshape.medi.expa] ([heh.medi] ([meem.medi]
+     [alef.fina] | [alef.fina]) | [onedotdown] [heh.medi] [meem.fina]) | [kaf.medi] [heh.medi]
+     [meem.fina]) | @rehwawbehdots ([behshape.medi.expa] [heh.medi] [meem.fina] | [heh.medi]
+     ([meem.medi] [alef.fina] | [meem.fina]))))'lookup rehwawbaseline.shared5;
+  pos /^reh|^waw/
+    (([behshape.init.beforehah] [twodotsdown] [hah.medi.afterbeh] ([onedotdown] [ain.medi]
+     ([lam.medi] [kaf.medi.beforemeem] [meem.fina.afterkaf] | [lam.fina]) | [behshape.medi
+     behshape.medi.expa onedotdown] [alef.fina] | [kaf.medi.beforemeem] [meem.fina.afterkaf] |
+     [lam.medi.beforeheh] [dal.fina.afterlam] | [meem.medi] [lam.fina] | [alef.fina dal.fina
+     lam.fina]) | [behshape.init.besad] [twodotsdown] [tah.medi] (@rehwawbehmedial [twodotsdown]
+     [ain.medi] [waw.fina] | [ain.medi] [meem.medi] [waw.fina] | [waw.fina])))'lookup rehwawbaseline.shared1;
+  pos /^reh|^waw/
+    (([behshape.init.beforeseen] ([twodotsdown] [seen.medi] @rehwawbehmedial
+     [behshape.medi.beforeseen] [onedotdown] [seen.medi.beforereh] [reh.fina.afterseen] |
+     @rehwawbehdots [seen.medi.beforereh] [reh.fina.afterseen]) | [behshape.init.besad]
+     [twodotsdown] [sad.medi.beforereh] [reh.fina.afterseen]))'lookup rehwawbaseline.shared2;
+  pos /^reh|^waw/
+    ([behshape.init.beforeseen] [twodotsdown] [seen.medi] ([behshape.medi.beforeseen]
+     @rehwawbehmedial @rehwawbehmedial [onedotdown] [waw.fina] | [lam.medi] [waw.fina]))'lookup rehwawbaseline.shared5;
+  pos /^reh|^waw/
+    ([behshape.init] ([onedotdown] ([behshape.medi.beforeseen] (@rehwawbehmedial [twodotsdown]
+     @rehwawbehmedial [alef.fina] | [twodotsdown] @rehwawbehmedial [kaf.medi.beforemeem]
+     [meem.fina.afterkaf]) | [ain.medi] [behshape.medi.beforeseen] @rehwawbehmedial [alef.fina] |
+     [behshape.medi.beforeseen fehshape.medi] @rehwawbehmedial [twodotsdown] [heh.fina] | [kaf.medi]
+     (@rehwawbehmedial [twodotsdown] [alef.fina] | [meem.medi] [alef.fina]) | [lam.medi] ([ain.medi]
+     @rehwawbehmedial [alef.fina] | [ain.fina]) | @rehwawbehmedial [twodotsdown] [ain.fina alef.fina
+     heh.fina]) | [twodotsdown] ([ain.medi] ([lam.medi] ([meem.medi] [kaf.medi.beforemeem]
+     [meem.fina.afterkaf] | [meem.fina]) | @rehwawbehmedial @rehwawbehdots [dal.fina] | [meem.medi]
+     [lam.fina]) | [behshape.medi.beforeseen] @rehwawbehmedial ([twodotsdown] [meem.medi]
+     [alef.fina] | [heh.fina]) | [fehshape.medi] ([lam.medi] [lam.medi] [kaf.medi.beforemeem]
+     [meem.fina.afterkaf] | @rehwawbehmedial [kaf.medi.beforemeem] [meem.fina.afterkaf] | [ain.medi]
+     [lam.fina] | [seen.medi] [dal.fina] | [heh.fina]) | [lam.medi] [behshape.medi.beforeseen]
+     @rehwawbehmedial [alef.fina] | @rehwawbehmedial ([ain.medi fehshape.medi onedotdown] [heh.fina]
+     | [ain.medi] [dal.fina] | [onedotdown] [alef.fina]) | [behshape.medi behshape.medi.expa
+     lam.medi] [kaf.medi.beforemeem] [meem.fina.afterkaf] | [behshape.medi.beforeseen lam.medi]
+     @rehwawbehmedial [alef.fina] | [ain.medi behshape.medi behshape.medi.expa fehshape.medi
+     meem.medi] [dal.fina] | [meem.medi] [hah.fina]) | @rehwawbehdots ([behshape.medi.beforeseen]
+     @rehwawbehmedial [kaf.medi.beforemeem] [meem.fina.afterkaf] | [ain.medi behshape.medi
+     behshape.medi.expa] [heh.fina] | [behshape.medi behshape.medi.expa fehshape.medi meem.medi]
+     [alef.fina] | [behshape.medi.beforereh] [reh.fina.afterbehshape]) | [hamzabelow onedotdown
+     twodotsdown] [kaf.medi.beforemeem] [meem.fina.afterkaf]))'lookup rehwawbaseline.shared4;
+  pos /^reh|^waw/
+    ([behshape.init] ([twodotsdown] (@rehwawbehmedial [onedotdown] [behshape.medi.beforenoon]
+     [twodotsdown] @rehwawnoonafterbeh | [fehshape.medi] [behshape.medi.beforenoon] [twodotsdown]
+     @rehwawnoonafterbeh | [behshape.medi.beforenoon] @rehwawnoonafterbeh) | [onedotdown]
+     ([ain.medi] [behshape.medi.beforenoon] [twodotsdown] @rehwawnoonafterbeh |
+     [behshape.medi.beforenoon] [twodotsdown] @rehwawnoonafterbeh) | @rehwawbehdots @rehwawbehmedial
+     [behshape.medi.beforenoon] [twodotsdown] @rehwawnoonafterbeh))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared2;
+  pos /^reh|^waw/ [behshape.init] [twodotsdown] [behshape.medi.beforeseen] @rehwawbehmedial [hah.medi] [onedotdown] [waw.fina]'<0 88 0 0>;
+  pos /^reh|^waw/
+    ([behshape.init] [twodotsdown] ([behshape.medi.beforeseen] [onedotdown] [seen.medi.besad]
+     [tah.medi] [waw.fina] | [fehshape.medi.besad] [tah.medi] [ain.medi] [waw.fina]))'lookup rehwawbaseline.y14;
+  pos /^reh|^waw/
+    ([behshape.init] [twodotsdown] ([behshape.medi.expa] [heh.medi] [behshape.medi.expa] [heh.medi]
+     [meem.fina] | [lam.medi] [heh.medi] [heh.medi] [meem.fina]))'lookup rehwawbaseline.shared1;
+  pos /^reh|^waw/
+    ([behshape.init] ([twodotsdown] ([fehshape.medi] ([behshape.medi.besad] [onedotdown] [sad.medi]
+     [noon.fina noon.fina.expa] | [noon.fina noon.fina.expa]) | [lam.medi] [ain.medi] [noon.fina
+     noon.fina.expa]) | [onedotdown] [meem.medi] [noon.fina noon.fina.expa]))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared2;
+  pos /^reh|^waw/
+    ([behshape.init.beforehah] [twodotsdown] [hah.medi.afterbeh] ([onedotdown] [ain.medi] [lam.medi]
+     [waw.fina] | [seen.medi] (@rehwawbehmedial [onedotdown] [waw.fina] | [waw.fina]) |
+     @rehwawbehmedial [onedotdown] [waw.fina] | [lam.medi] [fehshape.medi] [waw.fina] | [waw.fina]))'lookup rehwawbaseline.shared4;
+  pos /^reh|^waw/ [behshape.init.beforehah] [twodotsdown] [hah.medi.afterbeh] [onedotdown] [ain.medi] [lam.medi.beforeheh] [heh.fina.afterlam]'<0 -42 0 0>;
+  pos /^reh|^waw/
+    ([behshape.init.beforeseen] ([twodotsdown] [seen.medi] @rehwawbehmedial [ain.medi]
+     [fehshape.medi] [reh.fina] | @rehwawbehdots [seen.medi] [reh.fina]))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared2;
+  pos /^reh|^waw/
+    (([behshape.init.beforeseen] [twodotsdown] [seen.medi] (@rehwawbehmedial [fehshape.medi]
+     @rehwawbehmedial [waw.fina] | [lam.medi] [meem.medi] [waw.fina] | [ain.medi fehshape.medi]
+     [waw.fina]) | [behshape.init.besad] [onedotdown] [sad.medi] [waw.fina]))'lookup rehwawbaseline.minus11;
+  pos /^reh|^waw/
+    (([behshape.init.beforeseen] [twodotsdown] [seen.medi] [fehshape.medi]
+     [behshape.medi.beforenoon] [twodotsdown] @rehwawnoonafterbeh | [behshape.init.besad]
+     [onedotdown] [sad.medi] [behshape.medi.beforenoon] [twodotsdown] @rehwawnoonafterbeh))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared1;
+  pos /^reh|^waw/
+    ([behshape.init] ([onedotdown] (@rehwawbehmedial ([ain.medi] [meem.medi] [behshape.fina
+     behshape.fina.expa heh.fina] | [twodotsdown] [lam.medi.laf] [alef.fina.laf]) |
+     [behshape.medi.beforeseen] ([twodotsdown] (@rehwawbehmedial [behshape.fina behshape.fina.expa
+     heh.fina kaf.fina kaf.fina.expa] | [behshape.medi.beforeyeh] [yehshape.fina.afterbeh
+     yehshape.fina.afterbeh.expa]) | @rehwawbehmedial [kaf.fina kaf.fina.expa])) | [twodotsdown]
+     ([ain.medi] ([lam.medi] [meem.medi] [heh.fina kaf.fina kaf.fina.expa] | [feh.fina
+     feh.fina.expa]) | @rehwawbehmedial ([fehshape.medi] [lam.medi] @rehwawbehfinal |
+     [hah.medi.beforeyeh] [onedotdown] @rehwawyehfinal | [onedotdown] [fehshape.medi.beforeyeh]
+     @rehwawyehfinal | [kaf.fina kaf.fina.expa]) | [behshape.medi.beforeseen] @rehwawbehmedial
+     [onedotdown] [ain.fina behshape.fina behshape.fina.expa] | [meem.medi] (@rehwawbehmedial
+     [twodotsdown] @rehwawbehfinal | [seen.medi] [kaf.fina kaf.fina.expa]) | [kaf.medi] [seen.medi]
+     [feh.fina feh.fina.expa] | [behshape.medi.beforeseen lam.medi] [behshape.medi.beforeyeh]
+     [yehshape.fina.afterbeh yehshape.fina.afterbeh.expa] | [behshape.medi.beforeseen meem.medi]
+     [seen.medi.beforeyeh] [yehshape.fina.afterbeh yehshape.fina.afterbeh.expa] |
+     [lam.medi.beforeheh] [kaf.fina.afterlam kaf.fina.afterlam.expa] | [feh.fina feh.fina.expa
+     hah.fina lam.fina meem.fina]) | @rehwawbehdots ([lam.medi] [ain.medi] @rehwawbehfinal |
+     [behshape.medi.beforeseen] [behshape.fina behshape.fina.expa meem.fina] |
+     [behshape.medi.beforeyeh] [yehshape.fina.afterbeh yehshape.fina.afterbeh.expa] | [ain.fina
+     alef.fina behshape.fina behshape.fina.expa dal.fina heh.fina kaf.fina kaf.fina.expa]) |
+     [hamzabelow twodotsdown] [lam.medi.laf] [alef.fina.laf]))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared4;
+  pos /^reh|^waw/
+    ([behshape.init] ([twodotsdown] (@rehwawbehmedial [fehshape.medi] [kaf.medi] [reh.fina] |
+     [ain.medi] [fehshape.medi] [reh.fina] | [meem.medi] [kaf.medi] [reh.fina]) | @rehwawbehdots
+     ([kaf.medi] [fehshape.medi] [reh.fina] | [reh.fina] | [behshape.medi.beforeseen] @rehwawbehdots
+     [seen.medi] [reh.fina])))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared4;
+  pos /^reh|^waw/ [behshape.init] [twodotsdown] @rehwawbehmedial [hah.medi.besad] [tah.medi]'lookup rehwawterminalexpansion.pair [feh.fina feh.fina.expa]'<0 72 0 0>;
+  pos /^reh|^waw/
+    ([behshape.init] ([twodotsdown] [behshape.medi.beforeseen] [behshape.medi.expa] [heh.medi]
+     [noon.fina noon.fina.expa] | [onedotdown] ([fehshape.medi] [heh.medi] [noon.fina
+     noon.fina.expa] | [heh.medi] [noon.fina noon.fina.expa])))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared1;
+  pos /^reh|^waw/
+    ([behshape.init] [twodotsdown] ([behshape.medi.beforeseen] ([onedotdown] [seen.medi.beforereh]
+     [reh.fina.afterseen] | [seen.medi.beforereh] [reh.fina.afterseen]) | [behshape.medi.besad]
+     ([onedotdown] [sad.medi.beforereh] [reh.fina.afterseen] | [sad.medi.beforereh]
+     [reh.fina.afterseen])))'lookup rehwawbaseline.shared4;
+  pos /^reh|^waw/ [behshape.init] [twodotsdown] [behshape.medi.besad] [onedotdown] [sad.medi.besad] [tah.fina]'lookup rehwawbaseline.shared3;
+  pos /^reh|^waw/
+    ([behshape.init] [twodotsdown] ([behshape.medi.besad] [onedotdown] [tah.medi] [lam.fina] |
+     [ain.medi.besad] [tah.medi] [meem.fina] | [behshape.medi.expa] [heh.medi] [waw.fina] |
+     [fehshape.medi.besad] [tah.medi] [ain.fina]))'lookup rehwawbaseline.shared2;
+  pos /^reh|^waw/
+    ([behshape.init] [twodotsdown] ([heh.medi] ([behshape.medi.beforeyeh] [twodotsdown]
+     [yehshape.fina.afterbeh yehshape.fina.afterbeh.expa] | [lam.medi.beforeheh] [kaf.fina.afterlam
+     kaf.fina.afterlam.expa] | [behshape.fina behshape.fina.expa dal.fina]) | [behshape.medi.expa]
+     [heh.medi.beforeyeh] @rehwawyehfinal))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared5;
+  pos /^reh|^waw/
+    ([behshape.init.beforehah] ([twodotsdown] [hah.medi.afterbeh] [behshape.medi.beforeyeh]
+     [twodotsdown] [yehshape.fina.afterbeh yehshape.fina.afterbeh.expa] | @rehwawbehdots
+     [hah.medi.afterbeh] @rehwawbehfinal))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared1;
+  pos /^reh|^waw/ [behshape.init.beforehah] [twodotsdown] [hah.medi.afterbeh] [fehshape.medi.besad] [tah.medi]'lookup rehwawterminalexpansion.pair [noon.fina noon.fina.expa]'<0 -116 0 0>;
+  pos /^reh|^waw/ [behshape.init.beforehah] [twodotsdown] [hah.medi.afterbeh] [fehshape.medi.besad] [tah.medi] [waw.fina]'<0 -82 0 0>;
+  pos /^reh|^waw/
+    ([behshape.init.beforeseen] [twodotsdown] [seen.medi] (@rehwawbehmedial [hah.medi] [reh.fina] |
+     [hah.medi] [reh.fina]))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared3;
+  pos /^reh|^waw/ [behshape.init.beforeseen] [twodotsdown] [seen.medi] [behshape.medi.expa] [heh.medi]'lookup rehwawterminalexpansion.pair [reh.fina]'<0 -31 0 0>;
+  pos /^reh|^waw/
+    (([behshape.init.besad] [onedotdown] [sad.medi] [lam.medi] [heh.medi] [alef.fina] |
+     [behshape.init.beforeseen] [twodotsdown] [seen.medi] [heh.medi] [dal.fina]))'lookup rehwawbaseline.shared2;
+  pos /^reh|^waw/ [behshape.init.besad] [twodotsdown] [sad.medi] @rehwawbehmedial'lookup rehwawterminalexpansion.pair [twodotsdown]' [qaf.fina qaf.fina.expa]'<0 -46 0 0>;
+  pos /^reh|^waw/
+    ([behshape.init] ([onedotdown] [kaf.medi.beforelam] [lam.medi.laf.afterkaf] [alef.fina.laf] |
+     [twodotsdown] [kaf.medi.beforelam] [alef.fina.afterkaf]))'lookup rehwawbaseline.shared1;
+  pos /^reh|^waw/ [behshape.init] [twodotsdown] @rehwawbehmedial [hah.medi.ii] [dal.fina]'<0 99 0 0>;
+  pos /^reh|^waw/ [behshape.init] [twodotsdown] [kaf.medi.beforelam] [lam.medi.afterkaf] [meem.fina]'<0 26 0 0>;
+  pos /^reh|^waw/ [behshape.init] [twodotsdown] [meem.medi] [hah.medi]'lookup rehwawterminalexpansion.pair [qaf.fina qaf.fina.expa]'<0 53 0 0>;
+  pos /^reh|^waw/
+    ([behshape.init.beforehah] [twodotsdown] [hah.medi.afterbeh] ([lam.medi] [qaf.fina
+     qaf.fina.expa] | [qaf.fina qaf.fina.expa]))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared1;
+  pos /^reh|^waw/
+    ([behshape.init.beforehah] [twodotsdown] [hah.medi.afterbeh] ([onedotdown] [reh.fina] |
+     [reh.fina]))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared1;
+  pos /^reh|^waw/
+    ([behshape.init.besad] ([onedotdown] [tah.medi] (@rehwawbehmedial [alef.fina] | [lam.fina]) |
+     [twodotsdown] [tah.medi] [alef.fina]))'lookup rehwawbaseline.shared3;
+  pos /^reh|^waw/ [behshape.init.besad] [twodotsdown] [tah.medi] [heh.medi]'lookup rehwawterminalexpansion.pair [reh.fina]'<0 -61 0 0>;
+  pos /^reh|^waw/ [behshape.init] [onedotdown] [behshape.medi.beforeseen]'lookup rehwawterminalexpansion.pair [seen.fina seen.fina.expa]'<0 20 0 0>;
+  pos /^reh|^waw/ [behshape.init] [twodotsdown] [lam.medi.beforeheh] [heh.fina.afterlam]'<0 54 0 0>;
+  pos /^reh|^waw/ [behshape.init.beforehah] [twodotsdown] [hah.medi.afterbeh]'lookup rehwawterminalexpansion.pair [seen.fina seen.fina.expa]'<0 -76 0 0>;
+  pos /^reh|^waw/ [behshape.init.besad] [onedotdown] [sad.medi]'lookup rehwawterminalexpansion.pair [noon.fina noon.fina.expa]'<0 -45 0 0>;
+  pos /^reh|^waw/ [behshape.init]'lookup rehwawterminalexpansion.pair [twodotsdown]' [qaf.fina qaf.fina.expa]'<0 9 0 0>;
+  pos /^reh|^waw/ [behshape.init.beforenoon]'lookup rehwawterminalexpansion.pair @rehwawbehdots' @rehwawnoonafterbeh'<0 -64 0 0>;
+  pos /^reh|^waw/ [behshape.init.beforereh]'lookup rehwawterminalexpansion.pair [twodotsdown]' [reh.fina]'<0 8 0 0>;
+  pos /^reh|^waw/ [behshape.init.beforeseen]'lookup rehwawterminalexpansion.pair [twodotsdown]' [seen.fina seen.fina.expa]'<0 -35 0 0>;
+  pos /^reh|^waw/
+    ([behshape.init.beforeyeh] ([onedotdown] @rehwawyehfinal | @rehwawyehfinal))'lookup rehwawterminalexpansion.pair lookup rehwawbaseline.shared1;
+  pos /^reh|^waw/ [behshape.init.besad] [onedotdown] [tah.fina]'<0 -23 0 0>;
+  pos /^reh|^waw/ [behshape.init.besad]'lookup rehwawterminalexpansion.pair @rehwawbehdots' [sad.fina sad.fina.expa]'<0 -62 0 0>;
+  pos /^reh|^waw/ [lam.init.beforeyeh]'lookup rehwawterminalexpansion.pair @rehwawyehfinal'<0 5 0 0>;
+} rehwawverticalbaseline;
+
+lookup rehwawhorizontaladjacent {
+  feature curs;
+  lookupflag UseMarkFilteringSet [onedotdown twodotsdown hamzabelow];
+  pos /^reh|^waw/ [reh.isol waw.isol]'<0 0 -1 0> /^behshape.init/ @rehwawlowdots;
+  pos /^reh|^waw/ [reh.isol waw.isol]'<0 0 -1 0> [behshape.init.beforeyeh lam.init.beforeyeh];
+} rehwawhorizontaladjacent;
+
+# Carry consecutive reh/waw baselines and adjust expanded terminal joins.
+lookup rehwawverticaladjustments {
+  feature curs;
+  lookupflag UseMarkFilteringSet [onedotdown twodotsdown hamzabelow];
+
+  lookup rehwawverticaladjustments.expansion {
+    lookupflag IgnoreMarks;
+    pos [behshape.init behshape.medi behshape.medi.expa] <0 0 0 0> [alef.fina waw.fina] <function rehwawexpansion>;
+  } rehwawverticaladjustments.expansion;
+
+  pos /^reh|^waw/ [behshape.init] @rehwawlowdots [reh.fina] [behshape.init] @rehwawlowdots [dal.fina]'<0 43 0 0>;
+  pos /^reh|^waw/ [behshape.init] @rehwawlowdots [reh.fina] [behshape.init] @rehwawlowdots [kaf.medi.beforemeem] [meem.fina.afterkaf]'<0 43 0 0>;
+  pos /^reh|^waw/ [behshape.init] @rehwawlowdots [reh.fina] [behshape.init.beforeyeh] @rehwawlowdots [yehshape.fina.ii]'<0 43 0 0>;
+  pos /^reh|^waw/ [behshape.init] @rehwawlowdots [behshape.medi.beforereh] [reh.fina.afterbehshape] [behshape.init.besad] @rehwawlowdots [sad.fina]'<0 55 0 0>;
+  pos /^reh|^waw/ [behshape.init.beforehah] @rehwawlowdots [hah.medi.afterbeh] @rehwawlowdots [reh.fina] [behshape.init] @rehwawlowdots [heh.medi] [meem.fina]'<0 -53 0 0>;
+  pos /^reh|^waw/ [behshape.init]'lookup rehwawverticaladjustments.expansion @rehwawlowdots' [alef.fina waw.fina]';
+  pos /^reh|^waw/ [behshape.init] @rehwawlowdots [behshape.medi behshape.medi.expa]'lookup rehwawverticaladjustments.expansion (@rehwawlowdots{0,1})' [waw.fina]';
+} rehwawverticaladjustments;
+
+# Preserve the false-profile baseline when terminal LTR joins become RTL.
+# Anchor-derived corrections also follow justified glyph instances.
+lookup terminaljoinbaseline {
   feature curs;
   lookupflag IgnoreMarks;
-  pos [lam.medi.laf] [alef.fina.laf]'<0 -170 0 0>;
-  pos [lam.medi.laf.afterkaf] [alef.fina.laf]'<0 -187 0 0>;
-  pos [behshape.medi.beforeyeh] [yehshape.fina.afterbeh]'<0 -34 0 0>;
-  pos [behshape.medi.beforeyeh] [yehshape.fina.afterbeh.expa]'<0 -87 0 0>;
-  pos [seen.init.beforeyeh] [yehshape.fina.afterbeh]'<0 -62 0 0>;
-  pos [seen.init.beforeyeh] [yehshape.fina.afterbeh.expa]'<0 -115 0 0>;
-  pos [seen.medi.beforeyeh] [yehshape.fina.afterbeh]'<0 -137 0 0>;
-  pos [seen.medi.beforeyeh] [yehshape.fina.afterbeh.expa]'<0 -190 0 0>;
-  pos [sad.init.beforeyeh] [yehshape.fina.afterbeh]'<0 -122 0 0>;
-  pos [sad.init.beforeyeh] [yehshape.fina.afterbeh.expa]'<0 -175 0 0>;
-  pos [sad.medi.beforeyeh] [yehshape.fina.afterbeh]'<0 -122 0 0>;
-  pos [sad.medi.beforeyeh] [yehshape.fina.afterbeh.expa]'<0 -175 0 0>;
-  pos [lam.init.lamalef] [alef.fina.lamalef]'<0 1 0 0>;
-  pos [lam.medi.beforeyeh] [yehshape.fina.ii]'<0 -98 0 0>;
-  pos [lam.medi.beforeyeh] [yehshape.fina.ii.expa]'<0 -148 0 0>;
-  pos [fehshape.medi.beforeyeh] [yehshape.fina.ii]'<0 -63 0 0>;
-  pos [fehshape.medi.beforeyeh] [yehshape.fina.ii.expa]'<0 -113 0 0>;
-  pos [hah.medi.beforeyeh] [yehshape.fina.ii]'<0 -100 0 0>;
-  pos [hah.medi.beforeyeh] [yehshape.fina.ii.expa]'<0 -150 0 0>;
-  pos [hah.medi.afterbeh.beforeyeh] [yehshape.fina.ii]'<0 -100 0 0>;
-  pos [hah.medi.afterbeh.beforeyeh] [yehshape.fina.ii.expa]'<0 -150 0 0>;
-  pos [hah.medi.afterlam.beforeyeh] [yehshape.fina.ii]'<0 -100 0 0>;
-  pos [hah.medi.afterlam.beforeyeh] [yehshape.fina.ii.expa]'<0 -150 0 0>;
-  pos [heh.medi.beforeyeh] [yehshape.fina.ii]'<0 -43 0 0>;
-  pos [heh.medi.beforeyeh] [yehshape.fina.ii.expa]'<0 -93 0 0>;
-  pos [ain.medi.beforeyeh] [yehshape.fina.ii]'<0 -166 0 0>;
-  pos [ain.medi.beforeyeh] [yehshape.fina.ii.expa]'<0 -216 0 0>;
-  pos [tah.medi.beforeyeh] [yehshape.fina.ii]'<0 -257 0 0>;
-  pos [tah.medi.beforeyeh] [yehshape.fina.ii.expa]'<0 -307 0 0>;
-  pos [kaf.medi.beforeyeh] [yehshape.fina.ii]'<0 -21 0 0>;
-  pos [kaf.medi.beforeyeh] [yehshape.fina.ii.expa]'<0 -71 0 0>;
-  pos [meem.medi.beforeyeh] [yehshape.fina.ii]'<0 -88 0 0>;
-  pos [meem.medi.beforeyeh] [yehshape.fina.ii.expa]'<0 -138 0 0>;
-} adjustverticalpos;
-
-
-lookup coretextfix {
-
-  feature curs;
-
-  lookup coretextfix.l1 {
-
-    lookupflag IgnoreMarks;
-
-    @rehwaw = [/^reh|^waw/];
-
-    pos @rehwaw /[.]init/' (/[.]medi/{0,10})'lookup allcursivejoinnortl  /[.]fina/'lookup allcursivejoinnortl;
-
-  } coretextfix.l1;
-
-  pos /^reh|^waw/ (@marks{0,3})' /^behshape[.]init/'lookup coretextfix.l1  [twodotsdown onedotdown hamzabelow]' ;
-
-  pos /^reh|^waw/ (@marks{0,3})' [/^behshape[.]init[.]beforeyeh/ /^lam[.]init[.]beforeyeh/ ]'lookup coretextfix.l1  ;
-
-} coretextfix;
-#endif;
+  pos [lam.medi.laf lam.medi.laf.afterkaf] <0 0 0 0>
+    [alef.fina.laf] <function terminalbaseline_aleffinalaf>;
+  pos [behshape.medi.beforeyeh seen.init.beforeyeh seen.medi.beforeyeh sad.init.beforeyeh sad.medi.beforeyeh] <0 0 0 0>
+    [yehshape.fina.afterbeh yehshape.fina.afterbeh.expa] <function terminalbaseline_behmediyehfina>;
+  pos [lam.init.lamalef] <0 0 0 0>
+    [alef.fina.lamalef] <function terminalbaseline_lamalef>;
+  pos [lam.medi.beforeyeh fehshape.medi.beforeyeh hah.medi.beforeyeh hah.medi.afterbeh.beforeyeh hah.medi.afterlam.beforeyeh heh.medi.beforeyeh ain.medi.beforeyeh tah.medi.beforeyeh kaf.medi.beforeyeh] <0 0 0 0>
+    [yehshape.fina.ii yehshape.fina.ii.expa] <function terminalbaseline_yehcursive1>;
+  pos [meem.medi.beforeyeh] <0 0 0 0>
+    [yehshape.fina.ii yehshape.fina.ii.expa] <function terminalbaseline_yehcursive2>;
+} terminaljoinbaseline;
 
 feature curs {  
-#if isForCoreText
-  lookup adjustverticalpos;
-#endif;
+  lookup rehwawverticalbaseline;
+  lookup rehwawverticaladjustments;
+  lookup terminaljoinbaseline;
   lookup cursivejoinrtl;
-  lookup cursivejoin;    
   #lookup rehwawcursivecpp;   
   lookup rehwawcursive;
+  lookup rehwawhorizontaladjacent;
   
-#if isForCoreText  
-  lookup allcursivejoinnortl;  
-  lookup coretextfix;  
-#endif;
 } curs;
-
 
 feature kern {	
   lookup isolkern;    
@@ -1355,19 +1650,104 @@ feature kern {
   #lookup ayanumberskern;      
 } kern;
 
+lookup positionrehwawbases {
+  feature mark;
+  lookupflag UseMarkFilteringSet [kasra kasratan kasratan.ii onedotdown twodotsdown kasratanidgham hamzabelow];
+  pos /waw|reh/ [/alef.isol/ ]' /^behshape.init/'<0 0 100 0> [twodotsdown hamzabelow]';
+} positionrehwawbases;
+
+lookup positionmarkattachments {
+  feature mark;
+  pos [/^behshape.medi/ /^behshape.init/  /yehshape|alefmaksura/ /waw/] hamzabelow'lookup hamzaabovebelow.l1 [kasra kasratan kasratanidgham]';
+  pos [/^hah[.]fina|^hah[.]isol/]' [onedotdown]'lookup caltmkmk.l1 (shadda?)' [kasra kasratan kasratanidgham kasratan.ii]';
+} positionmarkattachments;
+
+# Apply the saved hamza correction and low-dot attachments with the same filter.
+lookup positionlowmarks {
+  feature mark;
+  lookupflag UseMarkFilteringSet [kasra kasratan kasratan.ii onedotdown twodotsdown kasratanidgham hamzabelow];
+  pos /waw[.]isol|reh[.]isol/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.1;
+  pos /^waw/
+    ([kasra]?)
+    /(behshape|hah)[.](init|isol)/'
+    [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l1
+    ([kasra kasratan kasratanidgham kasratan.ii])';
+  pos /^waw/
+    ([kasra]?)
+    /(behshape|hah)[.](init|isol)/'
+    [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l1.1;
+  pos /^reh/
+    ([kasra]?)
+    /(behshape|hah)[.](init|isol)/'
+    [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l2
+    ([kasra kasratan kasratanidgham kasratan.ii])';
+  pos /^reh/
+    ([kasra]?)
+    /(behshape|hah)[.](init|isol)/'
+    [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l2.2;
+} positionlowmarks;
+
+# Finish base placement before dependent marks attach.
+lookup positionmarkbases {
+  feature mark;
+  pos [waqfbase.isol]'lookup waqfmkmk.l6.1 meemiqlab';
+  pos [meemiqlab.withwaqfbase]'lookup waqfmkmk.l6.1;
+  pos [disputedeoa]'lookup waqfmkmk.l6.1 [waqf.lam] [meemiqlab];
+  pos [waqfbase.isol disputedeoa]'lookup waqfmkmk.l3.3 @waqfmarksfina' @waqfmarksfina' @waqfmarksfina' @waqfmarksfina';
+  pos [waqfbase.isol disputedeoa]'lookup waqfmkmk.l3.2 @waqfmarksfina' @waqfmarksfina' @waqfmarksfina';
+  pos [waqfbase.isol disputedeoa]'lookup waqfmkmk.l3.1 @waqfmarksfina' @waqfmarksfina';
+  pos /aya/'lookup waqfmkmk.l3.3 @waqfmarksaya' @waqfmarksaya' @waqfmarksaya' @waqfmarksaya';
+  pos /aya/'lookup waqfmkmk.l3.2 @waqfmarksaya' @waqfmarksaya' @waqfmarksaya';
+  pos /aya/'lookup waqfmkmk.l3.1 @waqfmarksaya' @waqfmarksaya';
+} positionmarkbases;
+
+# Finish dot corrections before attaching sukun to the combined iqlab base.
+lookup positionmarkdots {
+  feature mark;
+  lookup positionmarkdots.iqlab {
+    pos base [meemiqlab.withwaqfbase] <anchor 257 773>
+      markClass [sukun] <anchor function defaultopmarkanchor> @iqlabWithWaqfBaseSukun;
+  } positionmarkdots.iqlab;
+
+  # Preserve the original overlap with the kasratan attachment rule.
+  pos [behshape.fina behshape.isol] [onedotdown] [kasratan]';
+  pos [behshape.init.beforeyeh]' [twodotsup]'lookup adjustmkmk_shared1 [kasra]' [yehshape.fina.ii]' [fatha]' ;
+  pos [waw.isol]' [fatha]' [behshape.init]' [twodotsdown]'lookup adjustmkmk_shared1 [/^damma/ /^fatha/]' [heh.medi]'; #added by zeeshan
+    pos [waw.isol]' [shadda]' [fatha]' [behshape.init]' [twodotsdown]'lookup adjustmkmk_shared1 [/^damma/ /^fatha/]' [heh.medi]'; #added by zeeshan
+  pos [waw.isol]' [kasra]' [behshape.init]' [twodotsdown]'lookup adjustmkmk_shared1 [sukun]' [lam.medi.beforeheh]'; #added by zeeshan
+  pos [kasratan]' [smalllowmeem]' space' [/^behshape.init/]' [onedotdown]'lookup adjustmkmk_shared1 [kasra]';
+  pos sukun'lookup positionmarkdots.iqlab;
+} positionmarkdots;
+
+# Shadda and hamza are parents of later vowel marks.
+lookup positionmarkparents {
+  feature mkmk;
+  pos [behshape.init.beforeyeh]' [onedotup]' [shadda]'lookup adjustmkmk.shaddaBeforeYeh [kasra]' [yehshape.fina.ii]' [sukun]' [maddahabove]' ;
+  pos [behshape.init]' [hamzabelow]'lookup adjustmkmk.hamzaBeforeAin [kasra]' [ain.fina]';
+  pos [lam.init.allah]' [shadda]'lookup adjustmkmk_shared1 [kasra]' [lam.medi.allah]' [shadda]';
+  pos [lam.init.beforeyeh]' [shadda]'lookup adjustmkmk_shared1 [kasra]' [yehshape.fina.ii]' [sukun]' [maddahabove]' ;
+} positionmarkparents;
+
 feature mark {  
+  lookup positionrehwawbases;
+  lookup positionmarkbases;
   lookup defaultmarkpositioncpp;
   lookup defaultdotmarks;    
   lookup joinedsmallletters;
+  lookup positionmarkattachments;
+  lookup positionlowmarks;
+  lookup positionmarkdots;
 } mark;
 
 feature mkmk {
   lookup defaultmarkdotmarks;
+  lookup positionmarkparents;
   lookup defaultmkmk;  
   lookup waqfmkmk;  
   lookup caltmkmk;	
   lookup lowmarkafterwawandreh;    
-  lookup adjustmkmk;    
+  lookup adjustmkmk;
+  lookup positiondependentmarks;
 } mkmk;
 
 feature ss01 {
@@ -1377,3 +1757,10 @@ feature ss01 {
 feature cv01 {
   lookup glyphalternates;
 } cv01;
+
+# Reattach only dependent marks after their parents reach their final positions.
+# Reusing the original lookup preserves its parameters.json adjustments.
+lookup positiondependentmarks {
+  feature mkmk;
+  pos [maddahabove maddawaajib meemiqlab smalllowmeem sukun]'lookup defaultmkmk;
+} positiondependentmarks;

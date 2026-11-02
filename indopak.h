@@ -14,6 +14,7 @@ class IndoPak : public Automedina {
   Lookup* getLookup(std::string lookupName) override;
   CalcAnchor getanchorCalcFunctions(std::string functionName, Subtable* subtable) override;
   CursiveAnchorFunc getCursiveFunctions(std::string functionName, Subtable* subtable) override;
+  PairAdjustFunc getPairAdjustFunction(std::string functionName, Subtable* subtable) override;
   void generateSubstEquivGlyphs() override;
   ~IndoPak() {}
 
@@ -43,8 +44,6 @@ class IndoPak : public Automedina {
   void generateAyas(std::string ayaName, bool colored, int unicode);
   /*using LookupFunction = void (IndoPak::*)();
   std::map<QString, LookupFunction> lookups;*/
-  // for Core Text. See bug https://github.com/DigitalKhatt/madinafont/issues/21
-  bool isForCoreText = false;
 };
 class Waqffinabasemark : public AnchorCalc {
  public:

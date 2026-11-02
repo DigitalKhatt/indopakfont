@@ -56,6 +56,7 @@ void IndoPak::generateGlyphs() {
                 break;
               case 3:
                 exitAnchors[anchor.anchorName][glyph.charcode] = Point(anchor.x, anchor.y);
+                break;
               case 4:
                 entryAnchorsRTL[anchor.anchorName][glyph.charcode] = Point(anchor.x, anchor.y);
                 break;
@@ -139,7 +140,6 @@ void IndoPak::addchars() {
 }
 
 IndoPak::IndoPak(OtLayout* layout, MPFont* font, bool extended) : Automedina{layout, font, extended} {
-  isForCoreText = font->boolVariable("isForCoreText");
   // m_metafont = layout->m_font;
   classes["marks"] = {
       //"cgj",
@@ -375,6 +375,12 @@ IndoPak::IndoPak(OtLayout* layout, MPFont* font, bool extended) : Automedina{lay
 
   generateGlyphs();
 
+  // Keep bidi formatting controls empty in engines that consult their cmap.
+  layout->unicodeToGlyphCode[0x202E] = layout->glyphCodePerName.at("cgj");
+  // The DirectWrite input adapter uses this one-for-one alias for a terminal
+  // iqlab/CGJ/sukun sequence. It preserves mark order and source offsets.
+  layout->unicodeToGlyphCode[0xE34F] = layout->glyphCodePerName.at("cgj");
+
   // Expandable glyphs
   // Alef
   layout->expandableGlyphs["alef.isol"] = {20, -2, 0, 0};
@@ -530,7 +536,7 @@ IndoPak::IndoPak(OtLayout* layout, MPFont* font, bool extended) : Automedina{lay
   layout->expandableGlyphs["fehshape.medi.besad"] = {0, 0, 20, 0};
   layout->expandableGlyphs["kaf.medi.besad"] = {0, 0, 20, 0};
   layout->expandableGlyphs["lam.medi.besad"] = {0, 0, 20, 0};
-  layout->expandableGlyphs["am.medi.afterkaf.besad"] = {0, 0, 20, 0};
+  layout->expandableGlyphs["lam.medi.afterkaf.besad"] = {0, 0, 20, 0};
   layout->expandableGlyphs["meem.medi.besad"] = {0, 0, 20, 0};
   layout->expandableGlyphs["meem.medi.afterhah.besad"] = {0, 0, 20, 0};
   layout->expandableGlyphs["kaf.medi.ii.besad"] = {0, 0, 20, 0};
@@ -615,6 +621,92 @@ Lookup* IndoPak::getLookup(std::string lookupName) {
 
   return nullptr;
 }
+PairAdjustFunc IndoPak::getPairAdjustFunction(std::string functionName, Subtable*) {
+  if (functionName == "rehwawterminalexpansion") {
+    return [this](GlyphVis* first, GlyphVis* second) -> ValueRecord {
+      auto* source = second;
+      if (second->sourceGlyphCode) source = m_layout->getGlyph(*second->sourceGlyphCode);
+      else if (!second->originalglyph.empty()) source = &glyphs.at(second->originalglyph);
+      auto name = source->name;
+      const auto expansion = name.find(".expa");
+      if (expansion != std::string::npos) name.erase(expansion, 5);
+      const auto base = glyphs.find(name);
+      if (base == glyphs.end()) return {};
+      for (const auto& [anchor, entries] : entryAnchorsRTL) {
+        if (!first->anchors.contains({anchor, GlyphVis::AnchorType::ExitAnchorRTL}) ||
+            !second->anchors.contains({anchor, GlyphVis::AnchorType::EntryAnchorRTL})) continue;
+        // Former LTR joins already have a dynamic terminal baseline correction.
+        if (anchor == "aleffinalaf") {
+          auto* nominalFirst = first;
+          if (first->sourceGlyphCode) nominalFirst = m_layout->getGlyph(*first->sourceGlyphCode);
+          else if (!first->originalglyph.empty()) nominalFirst = &glyphs.at(first->originalglyph);
+          const auto actualEntry = first->getAnchor("rtlautocursive", GlyphVis::AnchorType::EntryAnchorRTL);
+          const auto nominalEntry = nominalFirst->getAnchor("rtlautocursive", GlyphVis::AnchorType::EntryAnchorRTL);
+          // These contexts stretch the preceding beh join and the lam's right
+          // side together. Include both anchor movements; the lam entry alone
+          // moves twice as far as the preceding beh exit.
+          auto* preceding = &glyphs.at("behshape.init");
+          GlyphParameters joinParameters;
+          joinParameters.lefttatweel = first->parameters.righttatweel;
+          const auto joinExit = preceding->getAlternate(joinParameters)->getAnchor("rtlautocursive", GlyphVis::AnchorType::ExitAnchorRTL);
+          const auto nominalExit = preceding->getAnchor("rtlautocursive", GlyphVis::AnchorType::ExitAnchorRTL);
+          return {0, static_cast<short>(nominalEntry.y() - actualEntry.y() + joinExit.y() - nominalExit.y()), 0, 0};
+        }
+        if (anchor == "behmediyehfina" ||
+            anchor == "lamalef" || anchor == "yehcursive1" || anchor == "yehcursive2") return {};
+        const auto actual = second->getAnchor(anchor, GlyphVis::AnchorType::EntryAnchorRTL);
+        const auto nominal = base->second.getAnchor(anchor, GlyphVis::AnchorType::EntryAnchorRTL);
+        auto* nominalFirst = first;
+        if (first->sourceGlyphCode) nominalFirst = m_layout->getGlyph(*first->sourceGlyphCode);
+        else if (!first->originalglyph.empty()) nominalFirst = &glyphs.at(first->originalglyph);
+        // forwawfea adds half a unit before both waw and qaf.
+        if (source->name.starts_with("qaf.fina") || source->name.starts_with("waw.fina")) {
+          GlyphParameters nominalParameters;
+          nominalParameters.lefttatweel = 0.5;
+          nominalFirst = nominalFirst->getAlternate(nominalParameters);
+        }
+        const auto actualExit = first->getAnchor(anchor, GlyphVis::AnchorType::ExitAnchorRTL);
+        const auto nominalExit = nominalFirst->getAnchor(anchor, GlyphVis::AnchorType::ExitAnchorRTL);
+        return {0, static_cast<short>(nominal.y() - actual.y() + actualExit.y() - nominalExit.y()), 0, 0};
+      }
+      return {};
+    };
+  }
+
+  if (functionName == "rehwawexpansion") {
+    return [this](GlyphVis* first, GlyphVis* second) -> ValueRecord {
+      GlyphVis* source = first;
+      if (first->sourceGlyphCode) source = m_layout->getGlyph(*first->sourceGlyphCode);
+      else if (!first->originalglyph.empty()) source = &glyphs.at(first->originalglyph);
+      if (second->name.starts_with("waw.fina")) {
+        GlyphParameters nominal;
+        nominal.lefttatweel = 0.5;
+        source = source->getAlternate(nominal);
+      }
+      const auto actualExit = first->getAnchor("rtlautocursive", GlyphVis::AnchorType::ExitAnchorRTL);
+      const auto actualEntry = first->getAnchor("rtlautocursive", GlyphVis::AnchorType::EntryAnchorRTL);
+      const auto baseExit = source->getAnchor("rtlautocursive", GlyphVis::AnchorType::ExitAnchorRTL);
+      const auto baseEntry = source->getAnchor("rtlautocursive", GlyphVis::AnchorType::EntryAnchorRTL);
+      auto* terminal = second;
+      if (second->sourceGlyphCode) terminal = m_layout->getGlyph(*second->sourceGlyphCode);
+      else if (!second->originalglyph.empty()) terminal = &glyphs.at(second->originalglyph);
+      const auto actualTerminal = second->getAnchor("rtlautocursive", GlyphVis::AnchorType::EntryAnchorRTL);
+      const auto baseTerminal = terminal->getAnchor("rtlautocursive", GlyphVis::AnchorType::EntryAnchorRTL);
+      return {0, static_cast<short>((actualExit.y() - actualEntry.y()) - (baseExit.y() - baseEntry.y())
+                                   - (actualTerminal.y() - baseTerminal.y())), 0, 0};
+    };
+  }
+
+  const std::string prefix = "terminalbaseline_";
+  if (!functionName.starts_with(prefix)) return {};
+  const auto anchor = functionName.substr(prefix.size());
+  return [anchor](GlyphVis* first, GlyphVis* second) -> ValueRecord {
+    const auto exit = first->getAnchor(anchor, GlyphVis::AnchorType::ExitAnchorRTL);
+    const auto entry = second->getAnchor(anchor, GlyphVis::AnchorType::EntryAnchorRTL);
+    return {0, static_cast<short>(exit.y() - entry.y()), 0, 0};
+  };
+}
+
 Lookup* IndoPak::allCursiveJoin(bool rtl) {
   auto lookup = new Lookup(m_layout);
   lookup->name = std::string("allcursivejoin") + (rtl ? "rtl" : "nortl");
@@ -662,7 +754,7 @@ Lookup* IndoPak::allCursiveJoin(bool rtl) {
 Lookup* IndoPak::rehwawcursivecpp() {
   Lookup* lookup = new Lookup(m_layout);
   lookup->name = "rehwawcursivecpp";
-  lookup->feature = isForCoreText ? "" : "curs";
+  lookup->feature = "curs";
   lookup->type = Lookup::cursive;
   lookup->flags = Lookup::Flags::IgnoreMarks;  // | Lookup::Flags::RightToLeft;
 
@@ -2262,7 +2354,6 @@ Lookup* IndoPak::forsmallhighwaw() {
 }
 
 Lookup* IndoPak::glyphalternates() {
-  if (isForCoreText) return nullptr;
   /*
   if (m_layout->isExtended()) {
     return nullptr;

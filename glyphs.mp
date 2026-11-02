@@ -2428,7 +2428,7 @@ fill
 %%beginbody
 
 
-setCursiveAnchor(aleffinalaf,z1, EntryAnchor);
+setCursiveAnchor(aleffinalaf,z1, EntryAnchorRTL);
 
 enddefchar;
 beginchar(lam.init.lamalef,-1,-1,-1,-1);
@@ -2456,7 +2456,7 @@ fill
 %%beginbody
 
 
-setCursiveAnchor(lamalef,z1, ExitAnchor);
+setCursiveAnchor(lamalef,z1, ExitAnchorRTL);
 endchar;
 beginchar(alef.fina.lamalef,-1,-1,-1,-1);
 %%backgroundimage:images/lamalef.jpg,-1629.6,-970.8,1,0,0,1
@@ -2481,7 +2481,7 @@ fill
 %%beginbody
 
 
-setCursiveAnchor(lamalef,z1, EntryAnchor);
+setCursiveAnchor(lamalef,z1, EntryAnchorRTL);
 
 endchar;
 defchar(behshape.isol,-1,-1,-1,-1);
@@ -2917,7 +2917,7 @@ brdmv ( (124.261,31.5404), (227.605,-91.7245), (-5.6924,-19.4749) ) .. tension 1
 
 
 
-setCursiveAnchor(behmediyehfina,z20, ExitAnchor);
+setCursiveAnchor(behmediyehfina,z20, ExitAnchorRTL);
 
 enddefchar;
 defchar(behshape.fina,-1,-1,-1,-1);
@@ -3095,7 +3095,7 @@ cutGlyph(z2,z3,true);
 
 
 
-setCursiveAnchor(behmediyehfina,z2, ExitAnchor);
+setCursiveAnchor(behmediyehfina,z2, ExitAnchorRTL);
 
 tr_ := tr_ shifted (0,-100);
 
@@ -3250,7 +3250,7 @@ leftbearing := 0;
 
 z70 = z2 shifted z60;
 
-setCursiveAnchor(behmediyehfina,z70 , ExitAnchor);
+setCursiveAnchor(behmediyehfina,z70 , ExitAnchorRTL);
 
 
 
@@ -3635,7 +3635,7 @@ brdmv ( (85.8899,148.155), (0,0), (-1.00469,-2.67918) ) .. tension 0.980347 and 
 
 charwd:= xpart (rightanchor);
 
-setCursiveAnchor(yehcursive1,z1, ExitAnchor);
+setCursiveAnchor(yehcursive1,z1, ExitAnchorRTL);
 
 
 enddefchar;
@@ -3723,7 +3723,7 @@ brdmv ( (706.023,81.0475), (1.15741,-6.36574), (-21.0262,-1.70397) ) .. tension 
 leftbearing := -270;
 
 
-setCursiveAnchor(aleffinalaf,z.mark1, ExitAnchor);
+setCursiveAnchor(aleffinalaf,z.mark1, ExitAnchorRTL);
 
 enddefchar;
 defchar(lam.medi.laf.afterkaf,-1,-1,-1,-1);
@@ -4249,7 +4249,7 @@ fill
 %%endpaths
 %%beginbody
 leftbearing := 0 ;
-setCursiveAnchor(yehcursive2,z3,ExitAnchor);
+setCursiveAnchor(yehcursive2,z3,ExitAnchorRTL);
 
 enddefchar;
 defchar(meem.fina,-1,-1,-1,-1);
@@ -4957,7 +4957,7 @@ brdmv ( (301.015,17.0076), (108.796,-32.4074), (-94.3287,-2.89351) ) .. tension 
 %%beginbody
 
 
-setCursiveAnchor(yehcursive1,z4,ExitAnchor);
+setCursiveAnchor(yehcursive1,z4,ExitAnchorRTL);
 enddefchar;
 defchar(feh.fina,-1,-1,-1,-1);
 %%backgroundimage:images/feh.fina.jpg,182.384,-1005.21,1,0,0,1
@@ -5303,7 +5303,7 @@ brdmv ( (458.019,78.9131), (21.7684,-19.8148), (0.0781452,-21.2437) ) .. tension
 %%endpaths
 %%beginbody
 
-setCursiveAnchor(yehcursive1,z1,ExitAnchor);
+setCursiveAnchor(yehcursive1,z1,ExitAnchorRTL);
 enddefchar;
 defchar(hah.medi.afterbeh.beforeyeh,-1,-1,-1,-1);
 %%beginbody
@@ -6023,7 +6023,7 @@ brdmv ( (331.63,80.9964), (21.7684,-19.8148), (0.0781452,-21.2437) ) .. tension 
 
 heh.init.beforeyeh_(charlt,charrt);
 
-setCursiveAnchor(yehcursive1,z1,ExitAnchor);
+setCursiveAnchor(yehcursive1,z1,ExitAnchorRTL);
 
 enddefchar;
 defchar(heh.fina,-1,-1,-1,-1);
@@ -6369,7 +6369,7 @@ fill
 
 %%endpaths
 %%beginbody
-setCursiveAnchor(behmediyehfina,z20, ExitAnchor);
+setCursiveAnchor(behmediyehfina,z20, ExitAnchorRTL);
 show z3,z2;
 enddefchar;
 defchar(sad.medi,-1,-1,-1,-1);
@@ -6667,7 +6667,7 @@ fill
 %%beginbody
 
 
-setCursiveAnchor(yehcursive1,z1,ExitAnchor);
+setCursiveAnchor(yehcursive1,z1,ExitAnchorRTL);
 enddefchar;
 defchar(ain.medi,-1,-1,-1,-1);
 %%backgroundimage:images/ain.medi.jpg,-2239.47,-912.59,1,0,0,1
@@ -7012,7 +7012,7 @@ tr_ := identity shifted (0,-ypart rightanchor);
 
 number_of_anchors := 0;
 
-setCursiveAnchor(yehcursive1,z1,ExitAnchor);
+setCursiveAnchor(yehcursive1,z1,ExitAnchorRTL);
 
 enddefchar;
 defchar(tah.fina,-1,-1,-1,-1);
@@ -7127,8 +7127,8 @@ fill
 rightbearing := x1 - x2;
 setCursiveAnchor(yehcursive1rtl,z1,EntryAnchorRTL);
 setCursiveAnchor(yehcursive2rtl,z3,EntryAnchorRTL);
-setCursiveAnchor(yehcursive1,z1,EntryAnchor);
-setCursiveAnchor(yehcursive2,z3,EntryAnchor);
+setCursiveAnchor(yehcursive1,z1,EntryAnchorRTL);
+setCursiveAnchor(yehcursive2,z3,EntryAnchorRTL);
 tr_ := identity shifted (0,-ypart (llcorner currentpicture) - noondepth );
 enddefchar;
 defchar(yehshape.fina.afterbeh,-1,-1,-1,-1);
@@ -7140,7 +7140,7 @@ cutGlyph(z2,z3,false);
 
 rightbearing := x2 - x6;
 
-setCursiveAnchor(behmediyehfina,z2, EntryAnchor);
+setCursiveAnchor(behmediyehfina,z2, EntryAnchorRTL);
 setCursiveAnchor(behmediyehfinartl,z2, EntryAnchorRTL);
 
 
@@ -7546,7 +7546,7 @@ fill
 
 
 
-setCursiveAnchor(yehcursive1,z1,ExitAnchor);
+setCursiveAnchor(yehcursive1,z1,ExitAnchorRTL);
 
 enddefchar;
 defchar(kaf.medi.beforelam,-1,-1,-1,-1);
@@ -8409,8 +8409,8 @@ z3.tra = z3 shifted (points1 - z10);
 
 setCursiveAnchor(yehcursive1rtl,z1.tra,EntryAnchorRTL);
 setCursiveAnchor(yehcursive2rtl,z3.tra,EntryAnchorRTL);
-setCursiveAnchor(yehcursive1,z1.tra,EntryAnchor);
-setCursiveAnchor(yehcursive2,z3.tra,EntryAnchor);
+setCursiveAnchor(yehcursive1,z1.tra,EntryAnchorRTL);
+setCursiveAnchor(yehcursive2,z3.tra,EntryAnchorRTL);
 
 tr_ := identity shifted (0,-ypart (llcorner currentpicture) - noonexpadepth );
 
@@ -8452,7 +8452,7 @@ fill path_4;
 rightbearing := x2 - x6;
 
 
-setCursiveAnchor(behmediyehfina,z2 shifted (points1 - z10), EntryAnchor);
+setCursiveAnchor(behmediyehfina,z2 shifted (points1 - z10), EntryAnchorRTL);
 setCursiveAnchor(behmediyehfinartl,z2 shifted (points1 - z10), EntryAnchorRTL);
 
 tr_ := identity shifted (0,-ypart (llcorner currentpicture) - noonexpadepth );
@@ -8986,3 +8986,9 @@ fill
 
 %labels(1,2);
 enddefchar;
+
+beginchar(meemiqlab.withwaqfbase,-1,400,-1,-1);
+%%beginbody
+% The empty 400-unit waqf base and its centered iqlab, in one base glyph.
+drawcomp(meemiqlab,identity shifted (124,330));
+endchar;
