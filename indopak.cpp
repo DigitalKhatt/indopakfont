@@ -9,6 +9,7 @@
 #include "metafont.h"
 
 #include "digitalkhatt/core/Regex16.h"
+#include "digitalkhatt/project/FontProfile.h"
 
 using namespace std;
 
@@ -140,6 +141,7 @@ void IndoPak::addchars() {
 }
 
 IndoPak::IndoPak(OtLayout* layout, MPFont* font, bool extended) : Automedina{layout, font, extended} {
+  digitalkhatt::project::initializeFontProfile(*font);
   // m_metafont = layout->m_font;
   classes["marks"] = {
       //"cgj",

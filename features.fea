@@ -1778,9 +1778,11 @@ feature ss01 {
  lookup kafswash;
 } ss01;
 
-feature cv01 {
-  lookup glyphalternates;
-} cv01;
+if isJustificationProfile {
+  feature cv01 {
+    lookup glyphalternates;
+  } cv01;
+}
 
 # Reattach only dependent marks after their parents reach their final positions.
 # Reusing the original lookup preserves its parameters.json adjustments.

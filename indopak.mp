@@ -9,6 +9,7 @@ lineheight := 135;
 penwidth := 135;
 joinvector := ljoinvector := rjoinvector := (20,lineheight); 
 nuqta := 1.4penwidth;
+string fontProfile; fontProfile := "justification";
 noondepth := 200;
 noonexpadepth := 200;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -59,6 +60,8 @@ secondarydef p leftjoinii q =
  q
 enddef;
 defAxis("scaleX","SCLX",50,100,200,"params100");
+boolean axes[]justificationOnly;
+axes[number_of_axes-1].justificationOnly := true;
 
 % Internal glyph code; preserve every existing auto-assigned glyph code.
 meemiqlab.withwaqfbase := 9000;
