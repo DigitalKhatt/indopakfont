@@ -8992,3 +8992,8 @@ beginchar(meemiqlab.withwaqfbase,-1,400,-1,-1);
 % The empty 400-unit waqf base and its centered iqlab, in one base glyph.
 drawcomp(meemiqlab,identity shifted (124,330));
 endchar;
+
+% Append the padding glyph so the existing authored glyph codes stay stable.
+beginchar(cgj.span.padding,-1,0,GlyphTypeMark,-1);
+%%beginbody
+endchar;
