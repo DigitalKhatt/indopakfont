@@ -488,22 +488,26 @@ lookup leftexpand {
       sub @haslefttatweel add 2 0;
     } forwawfea.l2;
 
-    lookup forwawfea.l3 {
-      sub @haslefttatweel add 3 0;
-    } forwawfea.l3;
+    if isJustificationProfile {
+      lookup forwawfea.l3 {
+        sub @haslefttatweel add 3 0;
+      } forwawfea.l3;
 
-    lookup forwawfea.l4 {
-      sub @haslefttatweel add 3 0;
-    } forwawfea.l4;
+      lookup forwawfea.l4 {
+        sub @haslefttatweel add 3 0;
+      } forwawfea.l4;
+    }
 
     lookup forwawfea.add1 {
       sub @haslefttatweel add 1 0;
       sub behshape.medi by behshape.medi.expa add 1 0;
     } forwawfea.add1;
 
-    lookup forwawfea.add2 {
-      sub @haslefttatweel add 2 0;
-    } forwawfea.add2;
+    if isJustificationProfile {
+      lookup forwawfea.add2 {
+        sub @haslefttatweel add 2 0;
+      } forwawfea.add2;
+    }
 
     sub @haslefttatweel'lookup forwawfea.l1 [waw.fina qaf.fina qaf.fina.expa];
 
@@ -806,10 +810,12 @@ lookup othercalt {
     sub hamzaabove by hamzaabove.small;			
   } othercalt.l1;
 
-  lookup othercalt.l2 {
-    sub alef.isol add -1.4 0;
-    #sub alef.fina add -1.4 0;		
-  } othercalt.l2;
+  if isJustificationProfile {
+    lookup othercalt.l2 {
+      sub alef.isol add -1.4 0;
+      #sub alef.fina add -1.4 0;
+    } othercalt.l2;
+  }
 
   lookup othercalt.l3 {
     sub behshape.init add 1 0;	
