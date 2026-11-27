@@ -1,10 +1,9 @@
-%%  
- % This file is part of DigitalKhatt IndoPak Font which is licensed under the SIL Open Font License, Version 1.1.
- % Go to https://github.com/DigitalKhatt/indopakfont/blob/main/LICENSE for full license details.
-%%
+%% Copyright (c) 2024-present DigitalKhatt contributors
+%% SPDX-License-Identifier: OFL-1.1
+%% See LICENSE in this directory for the full license text.
 
 nametable.familyName := "DigitalKhatt IndoPak";
-nametable.copyright := "Copyright (c) 2024 Amine Anane, Copyright © 2024 Tarteel Inc.";
+nametable.copyright := "Copyright (c) 2024-present DigitalKhatt contributors";
 lineheight := 135;
 penwidth := 135;
 joinvector := ljoinvector := rjoinvector := (20,lineheight); 
