@@ -992,19 +992,19 @@ lookup waqfmkmk {
   feature mkmk;
 
   lookup waqfmkmk.l3.1 {					
-     pos waqfbase.isol <50 -150 100 0>;
+     pos waqfbase.isol <50 -150 0 0>;
      pos disputedeoa <0 -150 0 0>;
      pos /aya/ <0 -150 0 0>;
   } waqfmkmk.l3.1;
 
   lookup waqfmkmk.l3.2 {					
-    pos waqfbase.isol <50 -300 100 0>;
+    pos waqfbase.isol <50 -300 0 0>;
     pos disputedeoa <0 -300 0 0>;
     pos /aya/ <0 -150 0 0>;
   } waqfmkmk.l3.2;
 
   lookup waqfmkmk.l3.3 {					
-     pos waqfbase.isol <50 -450 100 0>;
+     pos waqfbase.isol <50 -450 0 0>;
      pos disputedeoa <0 -450 0 0>;
      pos /aya/ <0 -150 0 0>;
   } waqfmkmk.l3.3;
@@ -1018,8 +1018,8 @@ lookup waqfmkmk {
   } waqfmkmk.l5;
 
   lookup waqfmkmk.l6.1 {		
-    pos [waqfbase.isol meemiqlab.withwaqfbase] <50 0 -50 0>;			
-    pos [disputedeoa] <200 0 100 0>;
+    pos [waqfbase.isol meemiqlab.withwaqfbase] <50 0 0 0>;
+    pos [disputedeoa] <200 0 0 0>;
     pos @waqfmarksaya < 0 0 0 0>;
   } waqfmkmk.l6.1;
 
@@ -1673,17 +1673,34 @@ feature curs {
   
 } curs;
 
-feature kern {	
-  lookup isolkern;    
-  lookup variouskern;  
-  #lookup ayanumberskern;      
-} kern;
-
 lookup positionrehwawbases {
-  feature mark;
+  feature kern;
   lookupflag UseMarkFilteringSet [kasra kasratan kasratan.ii onedotdown twodotsdown kasratanidgham hamzabelow];
   pos /waw|reh/ [/alef.isol/ ]' /^behshape.init/'<0 0 100 0> [twodotsdown hamzabelow]';
 } positionrehwawbases;
+
+lookup kernwaqfbases {
+  feature kern;
+
+  lookup kernwaqfbases.iqlab {
+    pos [waqfbase.isol meemiqlab.withwaqfbase] <0 0 -50 0>;
+    pos disputedeoa <0 0 100 0>;
+  } kernwaqfbases.iqlab;
+
+  # The iqlab rules take precedence over spacing a stack of two or more signs.
+  pos waqfbase.isol'lookup kernwaqfbases.iqlab meemiqlab';
+  pos meemiqlab.withwaqfbase'lookup kernwaqfbases.iqlab;
+  pos disputedeoa'lookup kernwaqfbases.iqlab waqf.lam meemiqlab;
+  pos waqfbase.isol'<0 0 100 0> @waqfmarksfina @waqfmarksfina;
+} kernwaqfbases;
+
+feature kern {	
+  lookup isolkern;    
+  lookup variouskern;  
+  lookup positionrehwawbases;
+  lookup kernwaqfbases;
+  #lookup ayanumberskern;      
+} kern;
 
 lookup positionmarkattachments {
   feature mark;
@@ -1758,7 +1775,6 @@ lookup positionmarkparents {
 } positionmarkparents;
 
 feature mark {  
-  lookup positionrehwawbases;
   lookup positionmarkbases;
   lookup defaultmarkpositioncpp;
   lookup defaultdotmarks;    
