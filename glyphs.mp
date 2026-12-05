@@ -155,6 +155,10 @@ beginchar(cgj,847,-1,-1,-1);
 charwd := 0;
 endchar;
 defchar(space,32,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-0.8,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 
@@ -449,6 +453,8 @@ z1 = (12.0563,-1.44676);
 z2 = (19.4595,88.7836);
 
 %%beginverbatim
+glyphParamRange[0] := (-1.5,10);
+glyphParamRange[1] := (0,0);
 
 save defWidth,defAngle,tan,width_;
 defWidth:= 230;
@@ -487,6 +493,10 @@ savepicture:=1;
 %%backgroundimage:images/fatha.max.jpg,-519.175,-364.326,1,0,0,1
 enddefchar;
 defchar(kasra,1616,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-1.5,10);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 fatha_(lefttatweel,0);
@@ -2208,6 +2218,8 @@ z1 = (125,287);
 z2 = (556,218);
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 
 
@@ -2248,6 +2260,8 @@ z1 = (240,287);
 z2 = (671,218);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 
 
@@ -2318,6 +2332,8 @@ z2 = (123,651);
 z5 = (216.889,228.784);
 
 %%beginverbatim
+glyphParamRange[0] := (-2,20);
+glyphParamRange[1] := (0,0);
 
 save _minDelta,_maxDelta,_tand, _dtmax,_dtmin;pair _dtmax,_dtmin;
 
@@ -2372,6 +2388,8 @@ defchar(alef.fina,-1,-1,-1,-1);
 rightVerticalRatio := 5;
 
 %%beginverbatim
+glyphParamRange[0] := (-2,20);
+glyphParamRange[1] := (-0.5,20);
 
 %%endverbatim
 
@@ -2492,6 +2510,8 @@ z2 = (25.7902,213.629);
 z2.temp = (-311,214);
 
 %%beginverbatim
+glyphParamRange[0] := (-2,2);
+glyphParamRange[1] := (0,0);
 
 z2.max = z2.temp;
 %lefttatweel := lefttatweel + 2;
@@ -2527,6 +2547,8 @@ defchar(behshape.init,-1,-1,-1,-1);
 %%backgroundimage:images/beh.init.jpg,-795.949,-939.616,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 %%endverbatim
 
@@ -2650,6 +2672,8 @@ defchar(behshape.init.beforenoon,-1,-1,-1,-1);
 leftVerticalRatio := 20;
 
 %%beginverbatim
+glyphParamRange[0] := (-1,20);
+glyphParamRange[1] := (0,0);
 
 
 %%endverbatim
@@ -2714,6 +2738,8 @@ defchar(behshape.medi,-1,-1,-1,-1);
 %%backgroundimage:images/behshape.medi.jpg,-975.51,-827.578,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-1,20);
+glyphParamRange[1] := (-1,20);
 
 %%endverbatim
 
@@ -2740,6 +2766,8 @@ defchar(behshape.medi.expa,-1,-1,-1,-1);
 z.mark1 = bldmv ( (208,360), (-460,-53), (0,0) );
 
 %%beginverbatim
+glyphParamRange[0] := (-1,20);
+glyphParamRange[1] := (-1,20);
 
 %%endverbatim
 
@@ -2773,6 +2801,8 @@ defchar(behshape.medi.besad,-1,-1,-1,-1);
 z.mark1 = bldmv ( (268,369), (-460,-53), (0,0) );
 
 %%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,20);
 
 %%endverbatim
 
@@ -2802,6 +2832,8 @@ defchar(behshape.medi.beforeseen,-1,-1,-1,-1);
 %%backgroundimage:images/behlongsenna.jpg,-1373.89,-963.359,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-1,20);
+glyphParamRange[1] := (-1,20);
 
 %%endverbatim
 
@@ -2837,6 +2869,8 @@ defchar(behshape.medi.beforereh,-1,-1,-1,-1);
 leftVerticalRatio := 50;
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 %%endverbatim
@@ -2870,6 +2904,10 @@ tr_ := tr_ shifted (0, behreh.yoffset );
 
 enddefchar;
 defchar(behshape.medi.beforenoon,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (-0.5,20);
+%%endverbatim
 %%beginbody
 
 
@@ -2883,6 +2921,8 @@ defchar(behshape.medi.beforeyeh,-1,-1,-1,-1);
 z20 = (-145,23);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 behmediyehfina_(charlt,charrt);
 save path_; path path_; path_ := pathpart currentpicture;
@@ -2924,6 +2964,8 @@ defchar(behshape.fina,-1,-1,-1,-1);
 %%backgroundimage:images/beh.fina.jpg,49.2249,-817.06,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 %lefttatweel := lefttatweel - 1;
 
 x.tat := -20* nuqta;
@@ -3006,6 +3048,8 @@ defchar(seen.init,-1,-1,-1,-1);
 %%backgroundimage:images/seen.init.jpg,-1202.93,-943.28,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 
 
@@ -3106,6 +3150,8 @@ defchar(seen.medi,-1,-1,-1,-1);
 z.mark1 = (-40,263);
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (-0.5,20);
 
 %%endverbatim
 
@@ -3150,6 +3196,8 @@ defchar(seen.medi.besad,-1,-1,-1,-1);
 z.mark1 = (353,369);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 %%endverbatim
 
@@ -3194,6 +3242,8 @@ defchar(seen.medi.beforeyeh,-1,-1,-1,-1);
 z40 = (278,-2);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 z50 = z40 + (0,lineheight);
 
@@ -3256,6 +3306,10 @@ setCursiveAnchor(behmediyehfina,z70 , ExitAnchorRTL);
 
 enddefchar;
 defchar(seen.medi.beforereh,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
+%%endverbatim
 %%beginbody
 
 seen.medi_(lefttatweel,righttatweel);
@@ -3264,6 +3318,8 @@ defchar(seen.fina,-1,-1,-1,-1);
 %%backgroundimage:images/seen.fina.jpg,75.8095,-887.333,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 %%endverbatim
@@ -3343,6 +3399,8 @@ defchar(lam.init,-1,-1,-1,-1);
 %%backgroundimage:images/lam.init.jpg,-2718.73,-1024.42,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 %%endverbatim
 
@@ -3508,6 +3566,10 @@ enddefchar;
 defchar(lam.medi,-1,-1,-1,-1);
 %%backgroundimage:images/lam.medi.jpg,-626.1,-1032.63,1,0,0,1
 
+%%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (-0.5,20);
+%%endverbatim
 %%beginpaths
 
 fill
@@ -3532,6 +3594,10 @@ enddefchar;
 defchar(lam.medi.besad,-1,-1,-1,-1);
 %%backgroundimage:images/lam.medi.jpg,-562.1,-1027.63,1,0,0,1
 
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
+%%endverbatim
 %%beginpaths
 
 fill
@@ -3556,6 +3622,10 @@ enddefchar;
 defchar(lam.medi.afterkaf,-1,-1,-1,-1);
 %%backgroundimage:images/kafinitlammedi.jpg,-631.945,-1036.84,1,0,0,1
 
+%%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginpaths
 
 fill
@@ -3577,6 +3647,10 @@ enddefchar;
 defchar(lam.medi.afterkaf.besad,-1,-1,-1,-1);
 %%backgroundimage:images/kafinitlammedi.jpg,-574.945,-1033.84,1,0,0,1
 
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
+%%endverbatim
 %%beginpaths
 
 fill
@@ -3601,6 +3675,8 @@ defchar(lam.medi.beforeyeh,-1,-1,-1,-1);
 z1 = (-108,92);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -3643,6 +3719,8 @@ defchar(lam.medi.beforeheh,-1,-1,-1,-1);
 %%backgroundimage:images/lam.medi.hah.fina.jpg,-856.946,-1017.15,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -3688,6 +3766,8 @@ z1 = (747.967,32.0283);
 z11 = (669.381,219.741);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -3739,6 +3819,8 @@ defchar(lam.fina,-1,-1,-1,-1);
 rightVerticalRatio := 5;
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -3884,6 +3966,8 @@ defchar(meem.init,-1,-1,-1,-1);
 %%backgroundimage:images/meem.init.jpg,-1837.54,-960.593,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 %%endverbatim
 
@@ -4039,6 +4123,8 @@ defchar(meem.medi,-1,-1,-1,-1);
 %%backgroundimage:images/meem.medi.jpg,-974.686,-1039.18,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -4079,6 +4165,8 @@ defchar(meem.medi.besad,-1,-1,-1,-1);
 %%backgroundimage:images/meem.medi.jpg,-903.686,-1041.18,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 
 
@@ -4122,6 +4210,8 @@ hahmeem.dir := 55;
 z3 = (214,243);
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 
 %%endverbatim
@@ -4165,6 +4255,8 @@ hahmeem.dir := 55;
 z3 = (290,251);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 
 %%endverbatim
@@ -4207,6 +4299,8 @@ defchar(meem.medi.beforeyeh,-1,-1,-1,-1);
 z3 = (98,-14);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -4258,6 +4352,8 @@ defchar(meem.fina,-1,-1,-1,-1);
 z.mark1 = (244,-173);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -4306,6 +4402,8 @@ defchar(meem.fina.ii,-1,-1,-1,-1);
 %%backgroundimage:images/meem.fina.ii.jpg,-17.2397,-898.95,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 %%endverbatim
@@ -4394,6 +4492,8 @@ z1 = (635.07,205.754);
 z2 = (-317.699,282.79);
 
 %%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
 
 maxA0:=20;
 minA0:=0;
@@ -4431,6 +4531,10 @@ enddefchar;
 defchar(noon.fina,-1,-1,-1,-1);
 %%backgroundimage:images/noon.fina.jpg,-261.135,-891.484,1,0,0,1
 
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
+%%endverbatim
 %%beginpaths
 
 fill
@@ -4497,6 +4601,8 @@ z2b = (614.433,40.4592);
 z4 = (648,3);
 
 %%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (-0.5,20);
 
 
 righttatweel := righttatweel  + 0.0;
@@ -4526,6 +4632,10 @@ tr_ := identity shifted (0,-ypart (llcorner currentpicture) - noonexpadepth );
 %tr_ := identity shifted (0,120);
 enddefchar;
 defchar(noon.fina.expa.afterbeh,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 
@@ -4545,6 +4655,8 @@ z2 = (-362.213,-71.5353);
 z2.max = (-1650,-160);
 
 %%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (-0.5,20);
 
 lefttatweel := lefttatweel + 0;
 minLeft := 0;
@@ -4676,6 +4788,8 @@ defchar(feh.isol,-1,-1,-1,-1);
 z.mark1 = (642,574);
 
 %%beginverbatim
+glyphParamRange[0] := (-1,7);
+glyphParamRange[1] := (0,0);
 
 maxA0 := 20;
 minA0 := 0;
@@ -4724,6 +4838,8 @@ defchar(fehshape.init,-1,-1,-1,-1);
 %%backgroundimage:images/feh.init.jpg,-846.489,-1021.31,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 
 
@@ -4839,6 +4955,8 @@ z1 = (191.205,397.125);
 z2 = (167.491,274.147);
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (-0.5,20);
 
 %%endverbatim
 
@@ -4877,6 +4995,8 @@ z1 = (275.205,397.125);
 z2 = (251.491,274.147);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 %%endverbatim
 
@@ -4917,6 +5037,8 @@ z3 = (16.6889,117.825);
 z4 = (4,127);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -4967,6 +5089,8 @@ z1 = (790.421,391.36);
 z2 = (756.707,271.943);
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (-0.5,20);
 
 maxA0 := 20;
 
@@ -5049,6 +5173,8 @@ defchar(hah.init,-1,-1,-1,-1);
 %%backgroundimage:images/hah.init.jpg,-1132,-1168,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 %%endverbatim
 
@@ -5174,6 +5300,8 @@ defchar(hah.medi,-1,-1,-1,-1);
 %%backgroundimage:images/hah.medi.jpg,-1473.74,-972.277,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (-0.5,20);
 
 %%endverbatim
 
@@ -5217,6 +5345,8 @@ defchar(hah.medi.besad,-1,-1,-1,-1);
 %%backgroundimage:images/hah.medi.jpg,-1363.74,-969.277,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 %%endverbatim
 
@@ -5257,6 +5387,10 @@ brdmv ( (571,-14), (181,-54), (-34,5) ) ..
 
 enddefchar;
 defchar(hah.medi.ii,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-1,20);
+glyphParamRange[1] := (-0.5,20);
+%%endverbatim
 %%beginbody
 
 hah.medi_(lefttatweel,righttatweel);
@@ -5267,6 +5401,10 @@ defchar(hah.medi.beforeyeh,-1,-1,-1,-1);
 %%beginparams
 z1 = (98,90);
 
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-1,20);
+%%endverbatim
 %%beginpaths
 
 fill
@@ -5318,6 +5456,10 @@ hah.medi.beforeyeh_(lefttatweel,righttatweel);
 
 enddefchar;
 defchar(hah.medi.lam_hah,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 hah.medi.afterbeh_(lefttatweel,righttatweel);
@@ -5325,6 +5467,10 @@ hah.medi.afterbeh_(lefttatweel,righttatweel);
 
 enddefchar;
 defchar(hah.medi.lam_hah.besad,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
+%%endverbatim
 %%beginbody
 
 hah.medi.afterbeh.besad_(lefttatweel,righttatweel);
@@ -5332,6 +5478,10 @@ hah.medi.afterbeh.besad_(lefttatweel,righttatweel);
 
 enddefchar;
 defchar(hah.medi.aftermeem,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 hah.medi.afterbeh_(lefttatweel,righttatweel);
@@ -5339,6 +5489,10 @@ hah.medi.afterbeh_(lefttatweel,righttatweel);
 
 enddefchar;
 defchar(hah.medi.aftermeem.besad,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
+%%endverbatim
 %%beginbody
 
 hah.medi.afterbeh.besad_(lefttatweel,righttatweel);
@@ -5347,6 +5501,10 @@ hah.medi.afterbeh.besad_(lefttatweel,righttatweel);
 
 enddefchar;
 defchar(hah.medi.afterfeh,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 hah.medi.afterbeh_(lefttatweel,righttatweel);
@@ -5354,6 +5512,10 @@ hah.medi.afterbeh_(lefttatweel,righttatweel);
 
 enddefchar;
 defchar(hah.medi.afterfeh.besad,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
+%%endverbatim
 %%beginbody
 
 hah.medi.afterbeh.besad_(lefttatweel,righttatweel);
@@ -5367,6 +5529,8 @@ defchar(hah.fina,-1,-1,-1,-1);
 z.onedotdown = (447,96);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -5486,6 +5650,8 @@ defchar(dal.fina,-1,-1,-1,-1);
 rightVerticalRatio := 5;
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 %%endverbatim
 
@@ -5578,6 +5744,8 @@ defchar(reh.fina,-1,-1,-1,-1);
 %%backgroundimage:images/reh.isol.jpg,-1814.58,-937.787,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 %%endverbatim
@@ -5752,6 +5920,8 @@ defchar(heh.init,-1,-1,-1,-1);
 %%backgroundimage:images/heh.init.jpg,-459.657,-856.179,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 
 %%endverbatim
@@ -5896,6 +6066,8 @@ z3 = (117,-43);
 z4 = (328.867,7.31471);
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 %%endverbatim
 
@@ -5949,6 +6121,8 @@ z3 = (346,-17);
 z4 = (557.867,33.3147);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 %%endverbatim
 
@@ -5998,6 +6172,8 @@ defchar(heh.medi.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/hehmediyeh.jpg,-431.944,-903.472,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -6032,6 +6208,8 @@ defchar(heh.fina,-1,-1,-1,-1);
 rightVerticalRatio := 5;
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 %%endverbatim
@@ -6175,6 +6353,8 @@ z.mark1 = (509,-133);
 z1 = (367.932,-17);
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 z2 = z1 + joinvector;
 %%endverbatim
 
@@ -6375,6 +6555,10 @@ enddefchar;
 defchar(sad.medi,-1,-1,-1,-1);
 %%beginparams
 z10 = (521,0);
+%%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 begingroup;
@@ -6388,6 +6572,10 @@ enddefchar;
 defchar(sad.medi.besad,-1,-1,-1,-1);
 %%beginparams
 z10 = (678,0);
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
+%%endverbatim
 %%beginbody
 
 begingroup;
@@ -6476,6 +6664,8 @@ defchar(ain.init,-1,-1,-1,-1);
 %%backgroundimage:images/ain.init.jpg,-1040.19,-911.331,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (0,0);
 
 
 
@@ -6628,6 +6818,8 @@ defchar(ain.medi.beforeyeh,-1,-1,-1,-1);
 z1 = (36,24);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 %%endverbatim
@@ -6676,6 +6868,8 @@ z1 = (254.284,361.824);
 z2 = (252.689,251.24);
 
 %%beginverbatim
+glyphParamRange[0] := (-0.5,20);
+glyphParamRange[1] := (-0.5,20);
 
 %%endverbatim
 
@@ -6715,6 +6909,8 @@ z1 = (349.725,361.824);
 z2 = (348.13,251.24);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 %%endverbatim
 
@@ -6751,6 +6947,8 @@ defchar(ain.fina,-1,-1,-1,-1);
 %%backgroundimage:images/ain.fina.jpg,-50.8043,-815.386,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 %%endverbatim
 
@@ -6850,6 +7048,8 @@ defchar(tah.init,-1,-1,-1,-1);
 %%backgroundimage:images/tah.init.jpg,-1225.54,-999.91,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-0.4,20);
+glyphParamRange[1] := (0,0);
 
 
 %%endverbatim
@@ -6970,6 +7170,10 @@ enddefchar;
 defchar(tah.medi,-1,-1,-1,-1);
 %%beginparams
 z10 = (469,30);
+%%beginverbatim
+glyphParamRange[0] := (-0.4,20);
+glyphParamRange[1] := (-0.5,20);
+%%endverbatim
 %%beginbody
 
 tah.init_(lefttatweel,righttatweel);
@@ -6979,6 +7183,10 @@ enddefchar;
 defchar(tah.medi.besad,-1,-1,-1,-1);
 %%beginparams
 z10 = (563,31);
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
+%%endverbatim
 %%beginbody
 
 tah.init.besad_(lefttatweel,righttatweel);
@@ -6988,6 +7196,8 @@ enddefchar;
 defchar(tah.medi.beforeyeh,-1,-1,-1,-1);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.4,20);
 
 
 
@@ -7029,6 +7239,10 @@ enddefchar;
 defchar(alefmaksura.isol,1609,-1,-1,-1);
 %%backgroundimage:images/yeh.isol.jpg,-78,-992,1,0,0,1
 
+%%beginverbatim
+glyphParamRange[0] := (-2,2);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginpaths
 
 fill
@@ -7058,6 +7272,10 @@ savepicture:=1;
 tr_ := identity shifted (0,-ypart (llcorner currentpicture) - noondepth );
 enddefchar;
 defchar(yehshape.isol,1610,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-2,2);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 draw alefmaksura.isol.pic;
 
@@ -7152,6 +7370,8 @@ defchar(kaf.isol,1603,-1,-1,-1);
 z1 = bldmv ( (149,269), (-1386,0), (38,0) );
 
 %%beginverbatim
+glyphParamRange[0] := (-2,20);
+glyphParamRange[1] := (0,0);
 lefttatweel := lefttatweel - 0.5;
 
 minLeft := -2;
@@ -7196,6 +7416,8 @@ defchar(kaf.init,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.init.jpg,-1194.18,-923.59,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-2,20);
+glyphParamRange[1] := (0,0);
 
 if not known x.kafpos : x.kafpos := 0; fi
 if not known y.kafpos : y.kafpos := 0; fi
@@ -7272,6 +7494,10 @@ bldmv ( (149.125,124.917), (0,0), (11,-6.60751) ) .. tension 1 and 1 ..
 rightbearing := -50; 
 enddefchar;
 defchar(kaf.init.ascent,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-2,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 kaf.init_(lefttatweel,righttatweel);
@@ -7285,6 +7511,8 @@ defchar(kaf.init.ii,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.init.ii.jpg,-926,-988,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-2.5,20);
+glyphParamRange[1] := (0,0);
 
 %%endverbatim
 
@@ -7423,6 +7651,8 @@ defchar(kaf.medi,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.medi.jpg,-763,-1031,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-1,20);
+glyphParamRange[1] := (-1,20);
 
 
 %%endverbatim
@@ -7465,6 +7695,8 @@ defchar(kaf.medi.besad,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.medi.jpg,-596,-1029,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 
 %%endverbatim
@@ -7504,6 +7736,10 @@ brdmv ( (346.341,143.331), (4.82253,-0.482253), (0.790898,-5.20834) ) .. tension
 %%endpaths
 enddefchar;
 defchar(kaf.medi.beforemeem,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
+%%endverbatim
 %%beginbody
 
 kaf.medi_(lefttatweel,righttatweel);
@@ -7515,6 +7751,10 @@ defchar(kaf.medi.beforeyeh,-1,-1,-1,-1);
 %%beginparams
 z1 = (26,169);
 
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
+%%endverbatim
 %%beginpaths
 
 fill
@@ -7553,6 +7793,8 @@ defchar(kaf.medi.beforelam,-1,-1,-1,-1);
 %%backgroundimage:images/kaflam.fina.jpg,-811,-932,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -7593,6 +7835,8 @@ defchar(kaf.medi.ii,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.medi.ii.jpg,-725,-1011,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (-2,20);
+glyphParamRange[1] := (-0.5,20);
 
 %%endverbatim
 
@@ -7618,6 +7862,8 @@ defchar(kaf.medi.ii.besad,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.medi.ii.jpg,-575.701,-1011,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (0,20);
 
 %%endverbatim
 
@@ -7646,6 +7892,8 @@ rightVerticalRatio := 5;
 z1 = (292,243);
 
 %%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
 
 
 
@@ -7732,6 +7980,8 @@ rightVerticalRatio := 5;
 z0.1 = leii0 ( (150,270), (-1827,-3) );
 
 %%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (-0.5,20);
 
 maxA0 := 20;
 
@@ -7783,6 +8033,8 @@ rightVerticalRatio := 5;
 z0.1 = leii0 ( (150,270), (-1827,-3) );
 
 %%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
 
 maxA0 := 20;
 
@@ -8148,6 +8400,8 @@ defchar(behshape.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/behshape.fina.expa.jpg,161.931,-1072.31,1,0,0,1
 
 %%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (-0.5,20);
 
 
 maxA0 := 20;
@@ -8312,6 +8566,10 @@ leii0 ( (520.648,-1.90978), (-55.6554,-55.3234) ) .. tension leii0 ( 1, 1.88682 
 %%endpaths
 enddefchar;
 defchar(behshape.isol.expa,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 picture sinna,body;
@@ -8330,6 +8588,10 @@ fill p1; fill p2;
 
 enddefchar;
 defchar(alefmaksura.isol.expa,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8364,10 +8626,18 @@ fill path_4;
 tr_ := identity shifted (0,-ypart (llcorner currentpicture) - noonexpadepth );
 enddefchar;
 defchar(yehshape.isol.expa,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 alefmaksura.isol.expa_(lefttatweel,0);
 enddefchar;
 defchar(yehshape.fina.ii.expa,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8418,6 +8688,10 @@ tr_ := identity shifted (0,-ypart (llcorner currentpicture) - noonexpadepth );
 
 enddefchar;
 defchar(yehshape.fina.afterbeh.expa,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8459,6 +8733,10 @@ tr_ := identity shifted (0,-ypart (llcorner currentpicture) - noonexpadepth );
 
 enddefchar;
 defchar(yehshape.fina.expa,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8506,6 +8784,10 @@ enddefchar;
 defchar(sad.isol.expa,-1,-1,-1,-1);
 %%beginparams
 z.markexpa1 = (779,-86);
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8556,6 +8838,10 @@ enddefchar;
 defchar(sad.fina.expa,-1,-1,-1,-1);
 %%beginparams
 z100 = (999,176);
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 sad.isol.expa_(lefttatweel,righttatweel);
@@ -8572,6 +8858,10 @@ enddefchar;
 defchar(seen.isol.expa,-1,-1,-1,-1);
 %%beginparams
 z.mark1 = bldmvi ( (777,41), (2,-12) );
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8613,6 +8903,10 @@ enddefchar;
 defchar(seen.fina.expa,-1,-1,-1,-1);
 %%beginparams
 z.mark1 = bldmvi ( (761,670), (-12,16) );
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8673,6 +8967,10 @@ enddefchar;
 defchar(feh.fina.expa,-1,-1,-1,-1);
 %%beginparams
 z.markexpa1 = leii0 ( (527,610), (-332,3) );
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8723,6 +9021,10 @@ enddefchar;
 defchar(feh.isol.expa,-1,-1,-1,-1);
 %%beginparams
 z.markexpa1 = leii0 ( (424,658), (-246,18) );
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8771,6 +9073,10 @@ enddefchar;
 defchar(qaf.fina.expa,-1,-1,-1,-1);
 %%beginparams
 z.markexpa1 = leii0 ( (460,590), (-376,1) );
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8822,6 +9128,10 @@ enddefchar;
 defchar(qaf.isol.expa,-1,-1,-1,-1);
 %%beginparams
 z.markexpa1 = leii0 ( (397,597), (-656,120) );
+%%beginverbatim
+glyphParamRange[0] := (0,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 save path_,pic_,t_;
@@ -8893,12 +9203,20 @@ fill
 
 enddefchar;
 defchar(seen.medi.basmala,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-1,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 seen.medi_(lefttatweel,righttatweel);
 
 enddefchar;
 defchar(behshape.medi.basmala,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (-1,20);
+glyphParamRange[1] := (0,0);
+%%endverbatim
 %%beginbody
 
 behshape.medi.expa_(lefttatweel,righttatweel);
@@ -8938,6 +9256,10 @@ bldmv ( (199.162,185.293), (0,0), (0,0) ) .. tension 1 and 1.05818 ..
 %%endpaths
 enddefchar;
 defchar(meem.fina.basmala,-1,-1,-1,-1);
+%%beginverbatim
+glyphParamRange[0] := (0,0);
+glyphParamRange[1] := (-0.5,20);
+%%endverbatim
 %%beginbody
 
 meem.fina_(lefttatweel,righttatweel);
